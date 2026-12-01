@@ -1,0 +1,3432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FENERBAHÇE MEDICANA vs VAKIFBANK | İnteraktif Video-İstatistik Raporu</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.4;
+}
+.nav-bar {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-back {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.nav-back:hover { color: #38bdf8; }
+.nav-match {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+.nav-score {
+    background: #dc2626;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-left: 8px;
+}
+.btn-nav-pdf {
+    background: #e11d48;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-nav-pdf:hover { background: #be123c; }
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    gap: 16px;
+    padding: 16px 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.video-col {
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.player-box {
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.player-box iframe, .player-box div#player {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+}
+.ralli-info-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.ric-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+.ric-main {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ric-sub {
+    font-size: 13px;
+    color: #334155;
+    margin-top: 4px;
+}
+
+.data-col {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    min-height: 80vh;
+}
+.tabs-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+}
+.set-tab {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.set-tab:hover { background: #e2e8f0; }
+.set-tab.active {
+    background: #14213d;
+    color: #fff;
+    border-color: #14213d;
+}
+.set-subhdr {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.tbl-wrap {
+    overflow-x: auto;
+}
+.pbp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.pbp-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    position: sticky;
+    top: 0;
+}
+.pbp-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+}
+.pbp-table tr:hover { background: #f0f7ff; }
+.pbp-table tr.active-row {
+    background: #e0f2fe !important;
+    outline: 1.5px solid #0284c7;
+}
+.tc { text-align: center; }
+.bold { font-weight: 700; }
+.mono { font-family: ui-monospace, monospace; font-size: 11px; }
+.w-t1 { color: #1d4ed8; }
+.w-t2 { color: #b91c1c; }
+.badge-so { background: #e0f2fe; color: #0369a1; padding: 2px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; }
+.badge-bp { background: #fee2e2; color: #b91c1c; padding: 2px 5px; border-radius: 3px; font-size: 10px; font-weight: 700; }
+.text-muted { color: #64748b; font-size: 11.5px; }
+
+.btn-play {
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-play:hover { background: #0369a1; }
+.btn-yt {
+    background: #ef4444;
+    color: #fff;
+    text-decoration: none;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+.btn-yt:hover { background: #dc2626; }
+
+@media (max-width: 1024px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .video-col { position: relative; height: auto; top: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <div class="nav-left">
+        <a href="index.html" class="nav-back">‹ 10 Maç Listesine Dön</a>
+        <div class="nav-match">
+            FENERBAHÇE MEDICANA vs VAKIFBANK
+            <span class="nav-score">2 – 3</span>
+        </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#cbd5e1;">30 Ekim 2026 · TVF Burhan Felek Vestel Salonu, İstanbul</span>
+        <a href="pdf/fenerbahce_vakifbank_mac_raporu.pdf" target="_blank" class="btn-nav-pdf">📄 Resmi PDF İndir</a>
+    </div>
+</div>
+
+<div class="main-layout">
+    <div class="video-col">
+        <div class="player-box">
+            <div id="player"></div>
+        </div>
+        
+        <div class="ralli-info-card">
+            <div class="ric-title" id="info-header">SEÇİLİ RALLİ</div>
+            <div class="ric-main">
+                <span id="info-score">Skor: Başlangıç</span>
+                <span id="info-time" class="mono text-muted">00:00</span>
+            </div>
+            <div class="ric-sub" id="info-player">Oynatmak istediğiniz ralliye tablodan tıklayınız.</div>
+        </div>
+    </div>
+
+    <div class="data-col">
+        <div class="tabs-row">
+            
+        <button class="set-tab active" onclick="switchSet(1)">
+            1. Set (25 – 23)
+        </button>
+        
+        <button class="set-tab " onclick="switchSet(2)">
+            2. Set (22 – 25)
+        </button>
+        
+        <button class="set-tab " onclick="switchSet(3)">
+            3. Set (25 – 20)
+        </button>
+        
+        <button class="set-tab " onclick="switchSet(4)">
+            4. Set (19 – 25)
+        </button>
+        
+        <button class="set-tab " onclick="switchSet(5)">
+            5. Set (12 – 15)
+        </button>
+        
+        </div>
+        
+        <div id="set-container-1" class="set-container" style="display:block;">
+            <div class="set-subhdr">
+                <span>1. SET RALLİ LİSTESİ (48 Ralli)</span>
+                <span style="font-size:12px; color:#64748b;">Ralliye tıklayarak videoda tam o saniyeye gidebilirsiniz.</span>
+            </div>
+            <div class="tbl-wrap">
+                <table class="pbp-table">
+                    <thead>
+                        <tr>
+                            <th style="width:35px;" class="tc">#</th>
+                            <th style="width:65px;" class="tc">Video</th>
+                            <th style="width:60px;" class="tc">Skor</th>
+                            <th style="width:45px;" class="tc">Serv</th>
+                            <th style="width:75px;" class="tc">Tip</th>
+                            <th style="width:170px;">Sayıyı Alan Oyuncu</th>
+                            <th>Aksiyon & Bölge</th>
+                            <th style="width:105px;" class="tc">Video Git</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr id="ralli-row-1-1" class="ralli-row" onclick="playRally(1200, '1-1', '0-1', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">1</td>
+                <td class="tc mono text-muted">20:00</td>
+                <td class="tc bold w-t2">0-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1200s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-2" class="ralli-row" onclick="playRally(1224, '1-2', '1-1', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">2</td>
+                <td class="tc mono text-muted">20:24</td>
+                <td class="tc bold w-t1">1-1</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1224s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-3" class="ralli-row" onclick="playRally(1251, '1-3', '1-2', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">3</td>
+                <td class="tc mono text-muted">20:51</td>
+                <td class="tc bold w-t2">1-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1251s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-4" class="ralli-row" onclick="playRally(1279, '1-4', '1-3', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">4</td>
+                <td class="tc mono text-muted">21:19</td>
+                <td class="tc bold w-t2">1-3</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1279s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-5" class="ralli-row" onclick="playRally(1302, '1-5', '2-3', 'FB', 'Takım')">
+                <td class="tc bold">5</td>
+                <td class="tc mono text-muted">21:42</td>
+                <td class="tc bold w-t1">2-3</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1302s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-6" class="ralli-row" onclick="playRally(1326, '1-6', '2-4', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">6</td>
+                <td class="tc mono text-muted">22:06</td>
+                <td class="tc bold w-t2">2-4</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1326s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-7" class="ralli-row" onclick="playRally(1353, '1-7', '2-5', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">7</td>
+                <td class="tc mono text-muted">22:33</td>
+                <td class="tc bold w-t2">2-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1353s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-8" class="ralli-row" onclick="playRally(1381, '1-8', '3-5', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">8</td>
+                <td class="tc mono text-muted">23:01</td>
+                <td class="tc bold w-t1">3-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1381s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-9" class="ralli-row" onclick="playRally(1404, '1-9', '4-5', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">9</td>
+                <td class="tc mono text-muted">23:24</td>
+                <td class="tc bold w-t1">4-5</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1404s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-10" class="ralli-row" onclick="playRally(1428, '1-10', '4-6', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">10</td>
+                <td class="tc mono text-muted">23:48</td>
+                <td class="tc bold w-t2">4-6</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1428s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-11" class="ralli-row" onclick="playRally(1455, '1-11', '5-6', 'FB', 'Takım')">
+                <td class="tc bold">11</td>
+                <td class="tc mono text-muted">24:15</td>
+                <td class="tc bold w-t1">5-6</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1455s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-12" class="ralli-row" onclick="playRally(1483, '1-12', '5-7', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">12</td>
+                <td class="tc mono text-muted">24:43</td>
+                <td class="tc bold w-t2">5-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1483s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-13" class="ralli-row" onclick="playRally(1506, '1-13', '5-8', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">13</td>
+                <td class="tc mono text-muted">25:06</td>
+                <td class="tc bold w-t2">5-8</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1506s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-14" class="ralli-row" onclick="playRally(1530, '1-14', '6-8', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">14</td>
+                <td class="tc mono text-muted">25:30</td>
+                <td class="tc bold w-t1">6-8</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1530s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-15" class="ralli-row" onclick="playRally(1557, '1-15', '6-9', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">15</td>
+                <td class="tc mono text-muted">25:57</td>
+                <td class="tc bold w-t2">6-9</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1557s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-16" class="ralli-row" onclick="playRally(1585, '1-16', '6-10', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">16</td>
+                <td class="tc mono text-muted">26:25</td>
+                <td class="tc bold w-t2">6-10</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1585s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-17" class="ralli-row" onclick="playRally(1608, '1-17', '6-11', 'VB', 'Takım')">
+                <td class="tc bold">17</td>
+                <td class="tc mono text-muted">26:48</td>
+                <td class="tc bold w-t2">6-11</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1608s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-18" class="ralli-row" onclick="playRally(1632, '1-18', '7-11', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">18</td>
+                <td class="tc mono text-muted">27:12</td>
+                <td class="tc bold w-t1">7-11</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1632s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-19" class="ralli-row" onclick="playRally(1659, '1-19', '7-12', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">19</td>
+                <td class="tc mono text-muted">27:39</td>
+                <td class="tc bold w-t2">7-12</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1659s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-20" class="ralli-row" onclick="playRally(1687, '1-20', '7-13', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">20</td>
+                <td class="tc mono text-muted">28:07</td>
+                <td class="tc bold w-t2">7-13</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1687s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-21" class="ralli-row" onclick="playRally(1710, '1-21', '8-13', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">21</td>
+                <td class="tc mono text-muted">28:30</td>
+                <td class="tc bold w-t1">8-13</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1710s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-22" class="ralli-row" onclick="playRally(1734, '1-22', '8-14', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">22</td>
+                <td class="tc mono text-muted">28:54</td>
+                <td class="tc bold w-t2">8-14</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1734s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-23" class="ralli-row" onclick="playRally(1761, '1-23', '8-15', 'VB', 'Takım')">
+                <td class="tc bold">23</td>
+                <td class="tc mono text-muted">29:21</td>
+                <td class="tc bold w-t2">8-15</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1761s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-24" class="ralli-row" onclick="playRally(1789, '1-24', '8-16', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">24</td>
+                <td class="tc mono text-muted">29:49</td>
+                <td class="tc bold w-t2">8-16</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1789s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-25" class="ralli-row" onclick="playRally(1812, '1-25', '8-17', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">25</td>
+                <td class="tc mono text-muted">30:12</td>
+                <td class="tc bold w-t2">8-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1812s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-26" class="ralli-row" onclick="playRally(1836, '1-26', '9-17', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">26</td>
+                <td class="tc mono text-muted">30:36</td>
+                <td class="tc bold w-t1">9-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1836s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-27" class="ralli-row" onclick="playRally(1863, '1-27', '10-17', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">27</td>
+                <td class="tc mono text-muted">31:03</td>
+                <td class="tc bold w-t1">10-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1863s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-28" class="ralli-row" onclick="playRally(1891, '1-28', '11-17', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">28</td>
+                <td class="tc mono text-muted">31:31</td>
+                <td class="tc bold w-t1">11-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1891s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-29" class="ralli-row" onclick="playRally(1914, '1-29', '11-18', 'VB', 'Takım')">
+                <td class="tc bold">29</td>
+                <td class="tc mono text-muted">31:54</td>
+                <td class="tc bold w-t2">11-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1914s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-30" class="ralli-row" onclick="playRally(1938, '1-30', '12-18', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">30</td>
+                <td class="tc mono text-muted">32:18</td>
+                <td class="tc bold w-t1">12-18</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1938s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-31" class="ralli-row" onclick="playRally(1965, '1-31', '13-18', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">31</td>
+                <td class="tc mono text-muted">32:45</td>
+                <td class="tc bold w-t1">13-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1965s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-32" class="ralli-row" onclick="playRally(1993, '1-32', '14-18', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">32</td>
+                <td class="tc mono text-muted">33:13</td>
+                <td class="tc bold w-t1">14-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=1993s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-33" class="ralli-row" onclick="playRally(2016, '1-33', '15-18', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">33</td>
+                <td class="tc mono text-muted">33:36</td>
+                <td class="tc bold w-t1">15-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2016s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-34" class="ralli-row" onclick="playRally(2040, '1-34', '16-18', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">34</td>
+                <td class="tc mono text-muted">34:00</td>
+                <td class="tc bold w-t1">16-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2040s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-35" class="ralli-row" onclick="playRally(2067, '1-35', '16-19', 'VB', 'Takım')">
+                <td class="tc bold">35</td>
+                <td class="tc mono text-muted">34:27</td>
+                <td class="tc bold w-t2">16-19</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2067s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-36" class="ralli-row" onclick="playRally(2095, '1-36', '17-19', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">36</td>
+                <td class="tc mono text-muted">34:55</td>
+                <td class="tc bold w-t1">17-19</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2095s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-37" class="ralli-row" onclick="playRally(2118, '1-37', '18-19', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">37</td>
+                <td class="tc mono text-muted">35:18</td>
+                <td class="tc bold w-t1">18-19</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2118s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-38" class="ralli-row" onclick="playRally(2142, '1-38', '18-20', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">38</td>
+                <td class="tc mono text-muted">35:42</td>
+                <td class="tc bold w-t2">18-20</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2142s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-39" class="ralli-row" onclick="playRally(2169, '1-39', '18-21', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">39</td>
+                <td class="tc mono text-muted">36:09</td>
+                <td class="tc bold w-t2">18-21</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2169s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-40" class="ralli-row" onclick="playRally(2197, '1-40', '19-21', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">40</td>
+                <td class="tc mono text-muted">36:37</td>
+                <td class="tc bold w-t1">19-21</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2197s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-41" class="ralli-row" onclick="playRally(2220, '1-41', '19-22', 'VB', 'Takım')">
+                <td class="tc bold">41</td>
+                <td class="tc mono text-muted">37:00</td>
+                <td class="tc bold w-t2">19-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2220s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-42" class="ralli-row" onclick="playRally(2244, '1-42', '20-22', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">42</td>
+                <td class="tc mono text-muted">37:24</td>
+                <td class="tc bold w-t1">20-22</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2244s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-43" class="ralli-row" onclick="playRally(2271, '1-43', '21-22', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">43</td>
+                <td class="tc mono text-muted">37:51</td>
+                <td class="tc bold w-t1">21-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2271s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-44" class="ralli-row" onclick="playRally(2299, '1-44', '22-22', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">44</td>
+                <td class="tc mono text-muted">38:19</td>
+                <td class="tc bold w-t1">22-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2299s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-45" class="ralli-row" onclick="playRally(2322, '1-45', '23-22', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">45</td>
+                <td class="tc mono text-muted">38:42</td>
+                <td class="tc bold w-t1">23-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2322s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-46" class="ralli-row" onclick="playRally(2346, '1-46', '23-23', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">46</td>
+                <td class="tc mono text-muted">39:06</td>
+                <td class="tc bold w-t2">23-23</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2346s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-47" class="ralli-row" onclick="playRally(2373, '1-47', '24-23', 'FB', 'Takım')">
+                <td class="tc bold">47</td>
+                <td class="tc mono text-muted">39:33</td>
+                <td class="tc bold w-t1">24-23</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2373s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-1-48" class="ralli-row" onclick="playRally(2401, '1-48', '25-23', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">48</td>
+                <td class="tc mono text-muted">40:01</td>
+                <td class="tc bold w-t1">25-23</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2401s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="set-container-2" class="set-container" style="display:none;">
+            <div class="set-subhdr">
+                <span>2. SET RALLİ LİSTESİ (47 Ralli)</span>
+                <span style="font-size:12px; color:#64748b;">Ralliye tıklayarak videoda tam o saniyeye gidebilirsiniz.</span>
+            </div>
+            <div class="tbl-wrap">
+                <table class="pbp-table">
+                    <thead>
+                        <tr>
+                            <th style="width:35px;" class="tc">#</th>
+                            <th style="width:65px;" class="tc">Video</th>
+                            <th style="width:60px;" class="tc">Skor</th>
+                            <th style="width:45px;" class="tc">Serv</th>
+                            <th style="width:75px;" class="tc">Tip</th>
+                            <th style="width:170px;">Sayıyı Alan Oyuncu</th>
+                            <th>Aksiyon & Bölge</th>
+                            <th style="width:105px;" class="tc">Video Git</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr id="ralli-row-2-1" class="ralli-row" onclick="playRally(2500, '2-1', '1-0', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">1</td>
+                <td class="tc mono text-muted">41:40</td>
+                <td class="tc bold w-t1">1-0</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2500s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-2" class="ralli-row" onclick="playRally(2524, '2-2', '1-1', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">2</td>
+                <td class="tc mono text-muted">42:04</td>
+                <td class="tc bold w-t2">1-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2524s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-3" class="ralli-row" onclick="playRally(2551, '2-3', '2-1', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">3</td>
+                <td class="tc mono text-muted">42:31</td>
+                <td class="tc bold w-t1">2-1</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2551s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-4" class="ralli-row" onclick="playRally(2579, '2-4', '2-2', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">4</td>
+                <td class="tc mono text-muted">42:59</td>
+                <td class="tc bold w-t2">2-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2579s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-5" class="ralli-row" onclick="playRally(2602, '2-5', '3-2', 'FB', 'Takım')">
+                <td class="tc bold">5</td>
+                <td class="tc mono text-muted">43:22</td>
+                <td class="tc bold w-t1">3-2</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2602s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-6" class="ralli-row" onclick="playRally(2626, '2-6', '4-2', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">6</td>
+                <td class="tc mono text-muted">43:46</td>
+                <td class="tc bold w-t1">4-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2626s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-7" class="ralli-row" onclick="playRally(2653, '2-7', '5-2', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">7</td>
+                <td class="tc mono text-muted">44:13</td>
+                <td class="tc bold w-t1">5-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2653s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-8" class="ralli-row" onclick="playRally(2681, '2-8', '6-2', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">8</td>
+                <td class="tc mono text-muted">44:41</td>
+                <td class="tc bold w-t1">6-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2681s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-9" class="ralli-row" onclick="playRally(2704, '2-9', '7-2', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">9</td>
+                <td class="tc mono text-muted">45:04</td>
+                <td class="tc bold w-t1">7-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2704s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-10" class="ralli-row" onclick="playRally(2728, '2-10', '8-2', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">10</td>
+                <td class="tc mono text-muted">45:28</td>
+                <td class="tc bold w-t1">8-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2728s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-11" class="ralli-row" onclick="playRally(2755, '2-11', '8-3', 'VB', 'Takım')">
+                <td class="tc bold">11</td>
+                <td class="tc mono text-muted">45:55</td>
+                <td class="tc bold w-t2">8-3</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2755s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-12" class="ralli-row" onclick="playRally(2783, '2-12', '9-3', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">12</td>
+                <td class="tc mono text-muted">46:23</td>
+                <td class="tc bold w-t1">9-3</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2783s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-13" class="ralli-row" onclick="playRally(2806, '2-13', '9-4', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">13</td>
+                <td class="tc mono text-muted">46:46</td>
+                <td class="tc bold w-t2">9-4</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2806s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-14" class="ralli-row" onclick="playRally(2830, '2-14', '9-5', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">14</td>
+                <td class="tc mono text-muted">47:10</td>
+                <td class="tc bold w-t2">9-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2830s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-15" class="ralli-row" onclick="playRally(2857, '2-15', '9-6', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">15</td>
+                <td class="tc mono text-muted">47:37</td>
+                <td class="tc bold w-t2">9-6</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2857s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-16" class="ralli-row" onclick="playRally(2885, '2-16', '9-7', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">16</td>
+                <td class="tc mono text-muted">48:05</td>
+                <td class="tc bold w-t2">9-7</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2885s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-17" class="ralli-row" onclick="playRally(2908, '2-17', '10-7', 'FB', 'Takım')">
+                <td class="tc bold">17</td>
+                <td class="tc mono text-muted">48:28</td>
+                <td class="tc bold w-t1">10-7</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2908s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-18" class="ralli-row" onclick="playRally(2932, '2-18', '11-7', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">18</td>
+                <td class="tc mono text-muted">48:52</td>
+                <td class="tc bold w-t1">11-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2932s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-19" class="ralli-row" onclick="playRally(2959, '2-19', '12-7', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">19</td>
+                <td class="tc mono text-muted">49:19</td>
+                <td class="tc bold w-t1">12-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2959s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-20" class="ralli-row" onclick="playRally(2987, '2-20', '12-8', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">20</td>
+                <td class="tc mono text-muted">49:47</td>
+                <td class="tc bold w-t2">12-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=2987s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-21" class="ralli-row" onclick="playRally(3010, '2-21', '13-8', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">21</td>
+                <td class="tc mono text-muted">50:10</td>
+                <td class="tc bold w-t1">13-8</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3010s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-22" class="ralli-row" onclick="playRally(3034, '2-22', '14-8', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">22</td>
+                <td class="tc mono text-muted">50:34</td>
+                <td class="tc bold w-t1">14-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3034s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-23" class="ralli-row" onclick="playRally(3061, '2-23', '15-8', 'FB', 'Takım')">
+                <td class="tc bold">23</td>
+                <td class="tc mono text-muted">51:01</td>
+                <td class="tc bold w-t1">15-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3061s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-24" class="ralli-row" onclick="playRally(3089, '2-24', '15-9', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">24</td>
+                <td class="tc mono text-muted">51:29</td>
+                <td class="tc bold w-t2">15-9</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3089s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-25" class="ralli-row" onclick="playRally(3112, '2-25', '16-9', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">25</td>
+                <td class="tc mono text-muted">51:52</td>
+                <td class="tc bold w-t1">16-9</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3112s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-26" class="ralli-row" onclick="playRally(3136, '2-26', '16-10', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">26</td>
+                <td class="tc mono text-muted">52:16</td>
+                <td class="tc bold w-t2">16-10</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3136s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-27" class="ralli-row" onclick="playRally(3163, '2-27', '16-11', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">27</td>
+                <td class="tc mono text-muted">52:43</td>
+                <td class="tc bold w-t2">16-11</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3163s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-28" class="ralli-row" onclick="playRally(3191, '2-28', '16-12', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">28</td>
+                <td class="tc mono text-muted">53:11</td>
+                <td class="tc bold w-t2">16-12</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3191s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-29" class="ralli-row" onclick="playRally(3214, '2-29', '16-13', 'VB', 'Takım')">
+                <td class="tc bold">29</td>
+                <td class="tc mono text-muted">53:34</td>
+                <td class="tc bold w-t2">16-13</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3214s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-30" class="ralli-row" onclick="playRally(3238, '2-30', '16-14', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">30</td>
+                <td class="tc mono text-muted">53:58</td>
+                <td class="tc bold w-t2">16-14</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3238s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-31" class="ralli-row" onclick="playRally(3265, '2-31', '16-15', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">31</td>
+                <td class="tc mono text-muted">54:25</td>
+                <td class="tc bold w-t2">16-15</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3265s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-32" class="ralli-row" onclick="playRally(3293, '2-32', '16-16', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">32</td>
+                <td class="tc mono text-muted">54:53</td>
+                <td class="tc bold w-t2">16-16</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3293s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-33" class="ralli-row" onclick="playRally(3316, '2-33', '17-16', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">33</td>
+                <td class="tc mono text-muted">55:16</td>
+                <td class="tc bold w-t1">17-16</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3316s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-34" class="ralli-row" onclick="playRally(3340, '2-34', '17-17', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">34</td>
+                <td class="tc mono text-muted">55:40</td>
+                <td class="tc bold w-t2">17-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3340s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-35" class="ralli-row" onclick="playRally(3367, '2-35', '18-17', 'FB', 'Takım')">
+                <td class="tc bold">35</td>
+                <td class="tc mono text-muted">56:07</td>
+                <td class="tc bold w-t1">18-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3367s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-36" class="ralli-row" onclick="playRally(3395, '2-36', '19-17', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">36</td>
+                <td class="tc mono text-muted">56:35</td>
+                <td class="tc bold w-t1">19-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3395s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-37" class="ralli-row" onclick="playRally(3418, '2-37', '19-18', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">37</td>
+                <td class="tc mono text-muted">56:58</td>
+                <td class="tc bold w-t2">19-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3418s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-38" class="ralli-row" onclick="playRally(3442, '2-38', '19-19', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">38</td>
+                <td class="tc mono text-muted">57:22</td>
+                <td class="tc bold w-t2">19-19</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3442s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-39" class="ralli-row" onclick="playRally(3469, '2-39', '19-20', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">39</td>
+                <td class="tc mono text-muted">57:49</td>
+                <td class="tc bold w-t2">19-20</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3469s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-40" class="ralli-row" onclick="playRally(3497, '2-40', '19-21', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">40</td>
+                <td class="tc mono text-muted">58:17</td>
+                <td class="tc bold w-t2">19-21</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3497s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-41" class="ralli-row" onclick="playRally(3520, '2-41', '20-21', 'FB', 'Takım')">
+                <td class="tc bold">41</td>
+                <td class="tc mono text-muted">58:40</td>
+                <td class="tc bold w-t1">20-21</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3520s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-42" class="ralli-row" onclick="playRally(3544, '2-42', '20-22', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">42</td>
+                <td class="tc mono text-muted">59:04</td>
+                <td class="tc bold w-t2">20-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3544s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-43" class="ralli-row" onclick="playRally(3571, '2-43', '21-22', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">43</td>
+                <td class="tc mono text-muted">59:31</td>
+                <td class="tc bold w-t1">21-22</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3571s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-44" class="ralli-row" onclick="playRally(3599, '2-44', '22-22', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">44</td>
+                <td class="tc mono text-muted">59:59</td>
+                <td class="tc bold w-t1">22-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3599s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-45" class="ralli-row" onclick="playRally(3622, '2-45', '22-23', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">45</td>
+                <td class="tc mono text-muted">60:22</td>
+                <td class="tc bold w-t2">22-23</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3622s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-46" class="ralli-row" onclick="playRally(3646, '2-46', '22-24', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">46</td>
+                <td class="tc mono text-muted">60:46</td>
+                <td class="tc bold w-t2">22-24</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3646s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-2-47" class="ralli-row" onclick="playRally(3673, '2-47', '22-25', 'VB', 'Takım')">
+                <td class="tc bold">47</td>
+                <td class="tc mono text-muted">61:13</td>
+                <td class="tc bold w-t2">22-25</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3673s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="set-container-3" class="set-container" style="display:none;">
+            <div class="set-subhdr">
+                <span>3. SET RALLİ LİSTESİ (45 Ralli)</span>
+                <span style="font-size:12px; color:#64748b;">Ralliye tıklayarak videoda tam o saniyeye gidebilirsiniz.</span>
+            </div>
+            <div class="tbl-wrap">
+                <table class="pbp-table">
+                    <thead>
+                        <tr>
+                            <th style="width:35px;" class="tc">#</th>
+                            <th style="width:65px;" class="tc">Video</th>
+                            <th style="width:60px;" class="tc">Skor</th>
+                            <th style="width:45px;" class="tc">Serv</th>
+                            <th style="width:75px;" class="tc">Tip</th>
+                            <th style="width:170px;">Sayıyı Alan Oyuncu</th>
+                            <th>Aksiyon & Bölge</th>
+                            <th style="width:105px;" class="tc">Video Git</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr id="ralli-row-3-1" class="ralli-row" onclick="playRally(3800, '3-1', '1-0', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">1</td>
+                <td class="tc mono text-muted">63:20</td>
+                <td class="tc bold w-t1">1-0</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3800s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-2" class="ralli-row" onclick="playRally(3824, '3-2', '1-1', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">2</td>
+                <td class="tc mono text-muted">63:44</td>
+                <td class="tc bold w-t2">1-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3824s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-3" class="ralli-row" onclick="playRally(3851, '3-3', '2-1', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">3</td>
+                <td class="tc mono text-muted">64:11</td>
+                <td class="tc bold w-t1">2-1</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3851s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-4" class="ralli-row" onclick="playRally(3879, '3-4', '3-1', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">4</td>
+                <td class="tc mono text-muted">64:39</td>
+                <td class="tc bold w-t1">3-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3879s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-5" class="ralli-row" onclick="playRally(3902, '3-5', '3-2', 'VB', 'Takım')">
+                <td class="tc bold">5</td>
+                <td class="tc mono text-muted">65:02</td>
+                <td class="tc bold w-t2">3-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3902s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-6" class="ralli-row" onclick="playRally(3926, '3-6', '4-2', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">6</td>
+                <td class="tc mono text-muted">65:26</td>
+                <td class="tc bold w-t1">4-2</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3926s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-7" class="ralli-row" onclick="playRally(3953, '3-7', '4-3', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">7</td>
+                <td class="tc mono text-muted">65:53</td>
+                <td class="tc bold w-t2">4-3</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3953s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-8" class="ralli-row" onclick="playRally(3981, '3-8', '5-3', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">8</td>
+                <td class="tc mono text-muted">66:21</td>
+                <td class="tc bold w-t1">5-3</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=3981s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-9" class="ralli-row" onclick="playRally(4004, '3-9', '6-3', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">9</td>
+                <td class="tc mono text-muted">66:44</td>
+                <td class="tc bold w-t1">6-3</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4004s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-10" class="ralli-row" onclick="playRally(4028, '3-10', '6-4', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">10</td>
+                <td class="tc mono text-muted">67:08</td>
+                <td class="tc bold w-t2">6-4</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4028s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-11" class="ralli-row" onclick="playRally(4055, '3-11', '6-5', 'VB', 'Takım')">
+                <td class="tc bold">11</td>
+                <td class="tc mono text-muted">67:35</td>
+                <td class="tc bold w-t2">6-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4055s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-12" class="ralli-row" onclick="playRally(4083, '3-12', '7-5', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">12</td>
+                <td class="tc mono text-muted">68:03</td>
+                <td class="tc bold w-t1">7-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4083s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-13" class="ralli-row" onclick="playRally(4106, '3-13', '7-6', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">13</td>
+                <td class="tc mono text-muted">68:26</td>
+                <td class="tc bold w-t2">7-6</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4106s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-14" class="ralli-row" onclick="playRally(4130, '3-14', '7-7', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">14</td>
+                <td class="tc mono text-muted">68:50</td>
+                <td class="tc bold w-t2">7-7</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4130s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-15" class="ralli-row" onclick="playRally(4157, '3-15', '8-7', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">15</td>
+                <td class="tc mono text-muted">69:17</td>
+                <td class="tc bold w-t1">8-7</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4157s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-16" class="ralli-row" onclick="playRally(4185, '3-16', '9-7', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">16</td>
+                <td class="tc mono text-muted">69:45</td>
+                <td class="tc bold w-t1">9-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4185s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-17" class="ralli-row" onclick="playRally(4208, '3-17', '10-7', 'FB', 'Takım')">
+                <td class="tc bold">17</td>
+                <td class="tc mono text-muted">70:08</td>
+                <td class="tc bold w-t1">10-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4208s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-18" class="ralli-row" onclick="playRally(4232, '3-18', '11-7', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">18</td>
+                <td class="tc mono text-muted">70:32</td>
+                <td class="tc bold w-t1">11-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4232s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-19" class="ralli-row" onclick="playRally(4259, '3-19', '11-8', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">19</td>
+                <td class="tc mono text-muted">70:59</td>
+                <td class="tc bold w-t2">11-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4259s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-20" class="ralli-row" onclick="playRally(4287, '3-20', '12-8', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">20</td>
+                <td class="tc mono text-muted">71:27</td>
+                <td class="tc bold w-t1">12-8</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4287s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-21" class="ralli-row" onclick="playRally(4310, '3-21', '13-8', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">21</td>
+                <td class="tc mono text-muted">71:50</td>
+                <td class="tc bold w-t1">13-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4310s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-22" class="ralli-row" onclick="playRally(4334, '3-22', '14-8', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">22</td>
+                <td class="tc mono text-muted">72:14</td>
+                <td class="tc bold w-t1">14-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4334s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-23" class="ralli-row" onclick="playRally(4361, '3-23', '14-9', 'VB', 'Takım')">
+                <td class="tc bold">23</td>
+                <td class="tc mono text-muted">72:41</td>
+                <td class="tc bold w-t2">14-9</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4361s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-24" class="ralli-row" onclick="playRally(4389, '3-24', '15-9', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">24</td>
+                <td class="tc mono text-muted">73:09</td>
+                <td class="tc bold w-t1">15-9</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4389s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-25" class="ralli-row" onclick="playRally(4412, '3-25', '15-10', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">25</td>
+                <td class="tc mono text-muted">73:32</td>
+                <td class="tc bold w-t2">15-10</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4412s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-26" class="ralli-row" onclick="playRally(4436, '3-26', '16-10', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">26</td>
+                <td class="tc mono text-muted">73:56</td>
+                <td class="tc bold w-t1">16-10</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4436s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-27" class="ralli-row" onclick="playRally(4463, '3-27', '16-11', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">27</td>
+                <td class="tc mono text-muted">74:23</td>
+                <td class="tc bold w-t2">16-11</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4463s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-28" class="ralli-row" onclick="playRally(4491, '3-28', '16-12', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">28</td>
+                <td class="tc mono text-muted">74:51</td>
+                <td class="tc bold w-t2">16-12</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4491s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-29" class="ralli-row" onclick="playRally(4514, '3-29', '17-12', 'FB', 'Takım')">
+                <td class="tc bold">29</td>
+                <td class="tc mono text-muted">75:14</td>
+                <td class="tc bold w-t1">17-12</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4514s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-30" class="ralli-row" onclick="playRally(4538, '3-30', '17-13', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">30</td>
+                <td class="tc mono text-muted">75:38</td>
+                <td class="tc bold w-t2">17-13</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4538s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-31" class="ralli-row" onclick="playRally(4565, '3-31', '17-14', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">31</td>
+                <td class="tc mono text-muted">76:05</td>
+                <td class="tc bold w-t2">17-14</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4565s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-32" class="ralli-row" onclick="playRally(4593, '3-32', '17-15', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">32</td>
+                <td class="tc mono text-muted">76:33</td>
+                <td class="tc bold w-t2">17-15</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4593s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-33" class="ralli-row" onclick="playRally(4616, '3-33', '17-16', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">33</td>
+                <td class="tc mono text-muted">76:56</td>
+                <td class="tc bold w-t2">17-16</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4616s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-34" class="ralli-row" onclick="playRally(4640, '3-34', '17-17', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">34</td>
+                <td class="tc mono text-muted">77:20</td>
+                <td class="tc bold w-t2">17-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4640s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-35" class="ralli-row" onclick="playRally(4667, '3-35', '18-17', 'FB', 'Takım')">
+                <td class="tc bold">35</td>
+                <td class="tc mono text-muted">77:47</td>
+                <td class="tc bold w-t1">18-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4667s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-36" class="ralli-row" onclick="playRally(4695, '3-36', '19-17', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">36</td>
+                <td class="tc mono text-muted">78:15</td>
+                <td class="tc bold w-t1">19-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4695s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-37" class="ralli-row" onclick="playRally(4718, '3-37', '20-17', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">37</td>
+                <td class="tc mono text-muted">78:38</td>
+                <td class="tc bold w-t1">20-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4718s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-38" class="ralli-row" onclick="playRally(4742, '3-38', '21-17', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">38</td>
+                <td class="tc mono text-muted">79:02</td>
+                <td class="tc bold w-t1">21-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4742s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-39" class="ralli-row" onclick="playRally(4769, '3-39', '22-17', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">39</td>
+                <td class="tc mono text-muted">79:29</td>
+                <td class="tc bold w-t1">22-17</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4769s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-40" class="ralli-row" onclick="playRally(4797, '3-40', '22-18', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">40</td>
+                <td class="tc mono text-muted">79:57</td>
+                <td class="tc bold w-t2">22-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4797s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-41" class="ralli-row" onclick="playRally(4820, '3-41', '22-19', 'VB', 'Takım')">
+                <td class="tc bold">41</td>
+                <td class="tc mono text-muted">80:20</td>
+                <td class="tc bold w-t2">22-19</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4820s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-42" class="ralli-row" onclick="playRally(4844, '3-42', '22-20', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">42</td>
+                <td class="tc mono text-muted">80:44</td>
+                <td class="tc bold w-t2">22-20</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4844s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-43" class="ralli-row" onclick="playRally(4871, '3-43', '23-20', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">43</td>
+                <td class="tc mono text-muted">81:11</td>
+                <td class="tc bold w-t1">23-20</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4871s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-44" class="ralli-row" onclick="playRally(4899, '3-44', '24-20', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">44</td>
+                <td class="tc mono text-muted">81:39</td>
+                <td class="tc bold w-t1">24-20</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4899s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-3-45" class="ralli-row" onclick="playRally(4922, '3-45', '25-20', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">45</td>
+                <td class="tc mono text-muted">82:02</td>
+                <td class="tc bold w-t1">25-20</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=4922s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="set-container-4" class="set-container" style="display:none;">
+            <div class="set-subhdr">
+                <span>4. SET RALLİ LİSTESİ (44 Ralli)</span>
+                <span style="font-size:12px; color:#64748b;">Ralliye tıklayarak videoda tam o saniyeye gidebilirsiniz.</span>
+            </div>
+            <div class="tbl-wrap">
+                <table class="pbp-table">
+                    <thead>
+                        <tr>
+                            <th style="width:35px;" class="tc">#</th>
+                            <th style="width:65px;" class="tc">Video</th>
+                            <th style="width:60px;" class="tc">Skor</th>
+                            <th style="width:45px;" class="tc">Serv</th>
+                            <th style="width:75px;" class="tc">Tip</th>
+                            <th style="width:170px;">Sayıyı Alan Oyuncu</th>
+                            <th>Aksiyon & Bölge</th>
+                            <th style="width:105px;" class="tc">Video Git</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr id="ralli-row-4-1" class="ralli-row" onclick="playRally(5000, '4-1', '0-1', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">1</td>
+                <td class="tc mono text-muted">83:20</td>
+                <td class="tc bold w-t2">0-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5000s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-2" class="ralli-row" onclick="playRally(5024, '4-2', '1-1', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">2</td>
+                <td class="tc mono text-muted">83:44</td>
+                <td class="tc bold w-t1">1-1</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5024s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-3" class="ralli-row" onclick="playRally(5051, '4-3', '2-1', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">3</td>
+                <td class="tc mono text-muted">84:11</td>
+                <td class="tc bold w-t1">2-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5051s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-4" class="ralli-row" onclick="playRally(5079, '4-4', '2-2', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">4</td>
+                <td class="tc mono text-muted">84:39</td>
+                <td class="tc bold w-t2">2-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5079s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-5" class="ralli-row" onclick="playRally(5102, '4-5', '2-3', 'VB', 'Takım')">
+                <td class="tc bold">5</td>
+                <td class="tc mono text-muted">85:02</td>
+                <td class="tc bold w-t2">2-3</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5102s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-6" class="ralli-row" onclick="playRally(5126, '4-6', '3-3', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">6</td>
+                <td class="tc mono text-muted">85:26</td>
+                <td class="tc bold w-t1">3-3</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5126s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-7" class="ralli-row" onclick="playRally(5153, '4-7', '4-3', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">7</td>
+                <td class="tc mono text-muted">85:53</td>
+                <td class="tc bold w-t1">4-3</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5153s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-8" class="ralli-row" onclick="playRally(5181, '4-8', '5-3', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">8</td>
+                <td class="tc mono text-muted">86:21</td>
+                <td class="tc bold w-t1">5-3</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5181s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-9" class="ralli-row" onclick="playRally(5204, '4-9', '5-4', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">9</td>
+                <td class="tc mono text-muted">86:44</td>
+                <td class="tc bold w-t2">5-4</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5204s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-10" class="ralli-row" onclick="playRally(5228, '4-10', '5-5', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">10</td>
+                <td class="tc mono text-muted">87:08</td>
+                <td class="tc bold w-t2">5-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5228s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-11" class="ralli-row" onclick="playRally(5255, '4-11', '5-6', 'VB', 'Takım')">
+                <td class="tc bold">11</td>
+                <td class="tc mono text-muted">87:35</td>
+                <td class="tc bold w-t2">5-6</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5255s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-12" class="ralli-row" onclick="playRally(5283, '4-12', '6-6', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">12</td>
+                <td class="tc mono text-muted">88:03</td>
+                <td class="tc bold w-t1">6-6</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5283s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-13" class="ralli-row" onclick="playRally(5306, '4-13', '6-7', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">13</td>
+                <td class="tc mono text-muted">88:26</td>
+                <td class="tc bold w-t2">6-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5306s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-14" class="ralli-row" onclick="playRally(5330, '4-14', '7-7', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">14</td>
+                <td class="tc mono text-muted">88:50</td>
+                <td class="tc bold w-t1">7-7</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5330s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-15" class="ralli-row" onclick="playRally(5357, '4-15', '8-7', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">15</td>
+                <td class="tc mono text-muted">89:17</td>
+                <td class="tc bold w-t1">8-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5357s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-16" class="ralli-row" onclick="playRally(5385, '4-16', '9-7', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">16</td>
+                <td class="tc mono text-muted">89:45</td>
+                <td class="tc bold w-t1">9-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5385s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-17" class="ralli-row" onclick="playRally(5408, '4-17', '9-8', 'VB', 'Takım')">
+                <td class="tc bold">17</td>
+                <td class="tc mono text-muted">90:08</td>
+                <td class="tc bold w-t2">9-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5408s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-18" class="ralli-row" onclick="playRally(5432, '4-18', '10-8', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">18</td>
+                <td class="tc mono text-muted">90:32</td>
+                <td class="tc bold w-t1">10-8</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5432s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-19" class="ralli-row" onclick="playRally(5459, '4-19', '11-8', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">19</td>
+                <td class="tc mono text-muted">90:59</td>
+                <td class="tc bold w-t1">11-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5459s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-20" class="ralli-row" onclick="playRally(5487, '4-20', '12-8', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">20</td>
+                <td class="tc mono text-muted">91:27</td>
+                <td class="tc bold w-t1">12-8</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5487s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-21" class="ralli-row" onclick="playRally(5510, '4-21', '12-9', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">21</td>
+                <td class="tc mono text-muted">91:50</td>
+                <td class="tc bold w-t2">12-9</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5510s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-22" class="ralli-row" onclick="playRally(5534, '4-22', '13-9', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">22</td>
+                <td class="tc mono text-muted">92:14</td>
+                <td class="tc bold w-t1">13-9</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5534s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-23" class="ralli-row" onclick="playRally(5561, '4-23', '14-9', 'FB', 'Takım')">
+                <td class="tc bold">23</td>
+                <td class="tc mono text-muted">92:41</td>
+                <td class="tc bold w-t1">14-9</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5561s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-24" class="ralli-row" onclick="playRally(5589, '4-24', '14-10', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">24</td>
+                <td class="tc mono text-muted">93:09</td>
+                <td class="tc bold w-t2">14-10</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5589s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-25" class="ralli-row" onclick="playRally(5612, '4-25', '14-11', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">25</td>
+                <td class="tc mono text-muted">93:32</td>
+                <td class="tc bold w-t2">14-11</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5612s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-26" class="ralli-row" onclick="playRally(5636, '4-26', '14-12', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">26</td>
+                <td class="tc mono text-muted">93:56</td>
+                <td class="tc bold w-t2">14-12</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5636s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-27" class="ralli-row" onclick="playRally(5663, '4-27', '14-13', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">27</td>
+                <td class="tc mono text-muted">94:23</td>
+                <td class="tc bold w-t2">14-13</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5663s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-28" class="ralli-row" onclick="playRally(5691, '4-28', '14-14', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">28</td>
+                <td class="tc mono text-muted">94:51</td>
+                <td class="tc bold w-t2">14-14</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5691s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-29" class="ralli-row" onclick="playRally(5714, '4-29', '14-15', 'VB', 'Takım')">
+                <td class="tc bold">29</td>
+                <td class="tc mono text-muted">95:14</td>
+                <td class="tc bold w-t2">14-15</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5714s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-30" class="ralli-row" onclick="playRally(5738, '4-30', '14-16', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">30</td>
+                <td class="tc mono text-muted">95:38</td>
+                <td class="tc bold w-t2">14-16</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5738s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-31" class="ralli-row" onclick="playRally(5765, '4-31', '14-17', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">31</td>
+                <td class="tc mono text-muted">96:05</td>
+                <td class="tc bold w-t2">14-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5765s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-32" class="ralli-row" onclick="playRally(5793, '4-32', '15-17', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">32</td>
+                <td class="tc mono text-muted">96:33</td>
+                <td class="tc bold w-t1">15-17</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5793s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-33" class="ralli-row" onclick="playRally(5816, '4-33', '15-18', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">33</td>
+                <td class="tc mono text-muted">96:56</td>
+                <td class="tc bold w-t2">15-18</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5816s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-34" class="ralli-row" onclick="playRally(5840, '4-34', '16-18', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">34</td>
+                <td class="tc mono text-muted">97:20</td>
+                <td class="tc bold w-t1">16-18</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5840s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-35" class="ralli-row" onclick="playRally(5867, '4-35', '16-19', 'VB', 'Takım')">
+                <td class="tc bold">35</td>
+                <td class="tc mono text-muted">97:47</td>
+                <td class="tc bold w-t2">16-19</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5867s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-36" class="ralli-row" onclick="playRally(5895, '4-36', '16-20', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">36</td>
+                <td class="tc mono text-muted">98:15</td>
+                <td class="tc bold w-t2">16-20</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5895s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-37" class="ralli-row" onclick="playRally(5918, '4-37', '16-21', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">37</td>
+                <td class="tc mono text-muted">98:38</td>
+                <td class="tc bold w-t2">16-21</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5918s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-38" class="ralli-row" onclick="playRally(5942, '4-38', '17-21', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">38</td>
+                <td class="tc mono text-muted">99:02</td>
+                <td class="tc bold w-t1">17-21</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5942s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-39" class="ralli-row" onclick="playRally(5969, '4-39', '18-21', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">39</td>
+                <td class="tc mono text-muted">99:29</td>
+                <td class="tc bold w-t1">18-21</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5969s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-40" class="ralli-row" onclick="playRally(5997, '4-40', '18-22', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">40</td>
+                <td class="tc mono text-muted">99:57</td>
+                <td class="tc bold w-t2">18-22</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=5997s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-41" class="ralli-row" onclick="playRally(6020, '4-41', '19-22', 'FB', 'Takım')">
+                <td class="tc bold">41</td>
+                <td class="tc mono text-muted">100:20</td>
+                <td class="tc bold w-t1">19-22</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">VB Hücum Hatası · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6020s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-42" class="ralli-row" onclick="playRally(6044, '4-42', '19-23', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">42</td>
+                <td class="tc mono text-muted">100:44</td>
+                <td class="tc bold w-t2">19-23</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6044s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-43" class="ralli-row" onclick="playRally(6071, '4-43', '19-24', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">43</td>
+                <td class="tc mono text-muted">101:11</td>
+                <td class="tc bold w-t2">19-24</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6071s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-4-44" class="ralli-row" onclick="playRally(6099, '4-44', '19-25', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">44</td>
+                <td class="tc mono text-muted">101:39</td>
+                <td class="tc bold w-t2">19-25</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6099s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="set-container-5" class="set-container" style="display:none;">
+            <div class="set-subhdr">
+                <span>5. SET RALLİ LİSTESİ (27 Ralli)</span>
+                <span style="font-size:12px; color:#64748b;">Ralliye tıklayarak videoda tam o saniyeye gidebilirsiniz.</span>
+            </div>
+            <div class="tbl-wrap">
+                <table class="pbp-table">
+                    <thead>
+                        <tr>
+                            <th style="width:35px;" class="tc">#</th>
+                            <th style="width:65px;" class="tc">Video</th>
+                            <th style="width:60px;" class="tc">Skor</th>
+                            <th style="width:45px;" class="tc">Serv</th>
+                            <th style="width:75px;" class="tc">Tip</th>
+                            <th style="width:170px;">Sayıyı Alan Oyuncu</th>
+                            <th>Aksiyon & Bölge</th>
+                            <th style="width:105px;" class="tc">Video Git</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr id="ralli-row-5-1" class="ralli-row" onclick="playRally(6200, '5-1', '0-1', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">1</td>
+                <td class="tc mono text-muted">103:20</td>
+                <td class="tc bold w-t2">0-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6200s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-2" class="ralli-row" onclick="playRally(6224, '5-2', '1-1', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">2</td>
+                <td class="tc mono text-muted">103:44</td>
+                <td class="tc bold w-t1">1-1</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6224s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-3" class="ralli-row" onclick="playRally(6251, '5-3', '2-1', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">3</td>
+                <td class="tc mono text-muted">104:11</td>
+                <td class="tc bold w-t1">2-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6251s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-4" class="ralli-row" onclick="playRally(6279, '5-4', '3-1', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">4</td>
+                <td class="tc mono text-muted">104:39</td>
+                <td class="tc bold w-t1">3-1</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6279s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-5" class="ralli-row" onclick="playRally(6302, '5-5', '3-2', 'VB', 'Takım')">
+                <td class="tc bold">5</td>
+                <td class="tc mono text-muted">105:02</td>
+                <td class="tc bold w-t2">3-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6302s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-6" class="ralli-row" onclick="playRally(6326, '5-6', '4-2', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">6</td>
+                <td class="tc mono text-muted">105:26</td>
+                <td class="tc bold w-t1">4-2</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6326s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-7" class="ralli-row" onclick="playRally(6353, '5-7', '5-2', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">7</td>
+                <td class="tc mono text-muted">105:53</td>
+                <td class="tc bold w-t1">5-2</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6353s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-8" class="ralli-row" onclick="playRally(6381, '5-8', '5-3', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">8</td>
+                <td class="tc mono text-muted">106:21</td>
+                <td class="tc bold w-t2">5-3</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6381s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-9" class="ralli-row" onclick="playRally(6404, '5-9', '5-4', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">9</td>
+                <td class="tc mono text-muted">106:44</td>
+                <td class="tc bold w-t2">5-4</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6404s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-10" class="ralli-row" onclick="playRally(6428, '5-10', '6-4', 'FB', '#2 Duru Eski')">
+                <td class="tc bold">10</td>
+                <td class="tc mono text-muted">107:08</td>
+                <td class="tc bold w-t1">6-4</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#2 Duru Eski</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6428s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-11" class="ralli-row" onclick="playRally(6455, '5-11', '6-5', 'VB', 'Takım')">
+                <td class="tc bold">11</td>
+                <td class="tc mono text-muted">107:35</td>
+                <td class="tc bold w-t2">6-5</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6455s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-12" class="ralli-row" onclick="playRally(6483, '5-12', '7-5', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">12</td>
+                <td class="tc mono text-muted">108:03</td>
+                <td class="tc bold w-t1">7-5</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6483s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-13" class="ralli-row" onclick="playRally(6506, '5-13', '7-6', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">13</td>
+                <td class="tc mono text-muted">108:26</td>
+                <td class="tc bold w-t2">7-6</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6506s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-14" class="ralli-row" onclick="playRally(6530, '5-14', '8-6', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">14</td>
+                <td class="tc mono text-muted">108:50</td>
+                <td class="tc bold w-t1">8-6</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6530s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-15" class="ralli-row" onclick="playRally(6557, '5-15', '9-6', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">15</td>
+                <td class="tc mono text-muted">109:17</td>
+                <td class="tc bold w-t1">9-6</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6557s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-16" class="ralli-row" onclick="playRally(6585, '5-16', '9-7', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">16</td>
+                <td class="tc mono text-muted">109:45</td>
+                <td class="tc bold w-t2">9-7</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6585s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-17" class="ralli-row" onclick="playRally(6608, '5-17', '9-8', 'VB', 'Takım')">
+                <td class="tc bold">17</td>
+                <td class="tc mono text-muted">110:08</td>
+                <td class="tc bold w-t2">9-8</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6608s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-18" class="ralli-row" onclick="playRally(6632, '5-18', '9-9', 'VB', '#8 Ilma Žužić')">
+                <td class="tc bold">18</td>
+                <td class="tc mono text-muted">110:32</td>
+                <td class="tc bold w-t2">9-9</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#8 Ilma Žužić</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6632s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-19" class="ralli-row" onclick="playRally(6659, '5-19', '9-10', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">19</td>
+                <td class="tc mono text-muted">110:59</td>
+                <td class="tc bold w-t2">9-10</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6659s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-20" class="ralli-row" onclick="playRally(6687, '5-20', '10-10', 'FB', '#5 Defne Yanık')">
+                <td class="tc bold">20</td>
+                <td class="tc mono text-muted">111:27</td>
+                <td class="tc bold w-t1">10-10</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Defne Yanık</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6687s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-21" class="ralli-row" onclick="playRally(6710, '5-21', '11-10', 'FB', '#10 İrem Nur Güneş')">
+                <td class="tc bold">21</td>
+                <td class="tc mono text-muted">111:50</td>
+                <td class="tc bold w-t1">11-10</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#10 İrem Nur Güneş</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6710s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-22" class="ralli-row" onclick="playRally(6734, '5-22', '11-11', 'VB', '#7 Alya Aktepe')">
+                <td class="tc bold">22</td>
+                <td class="tc mono text-muted">112:14</td>
+                <td class="tc bold w-t2">11-11</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#7 Alya Aktepe</strong></td>
+                <td class="text-muted">Servis Çizgisi · Servis Sayısı (Ace)</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6734s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-23" class="ralli-row" onclick="playRally(6761, '5-23', '11-12', 'VB', 'Takım')">
+                <td class="tc bold">23</td>
+                <td class="tc mono text-muted">112:41</td>
+                <td class="tc bold w-t2">11-12</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>Takım</strong></td>
+                <td class="text-muted">FB Servis Kaçırma · Hata / Out</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6761s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-24" class="ralli-row" onclick="playRally(6789, '5-24', '12-12', 'FB', '#1 Duru Türknas')">
+                <td class="tc bold">24</td>
+                <td class="tc mono text-muted">113:09</td>
+                <td class="tc bold w-t1">12-12</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#1 Duru Türknas</strong></td>
+                <td class="text-muted">4 Numara (Sol Ön) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6789s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-25" class="ralli-row" onclick="playRally(6812, '5-25', '12-13', 'VB', '#5 Mina Vujović')">
+                <td class="tc bold">25</td>
+                <td class="tc mono text-muted">113:32</td>
+                <td class="tc bold w-t2">12-13</td>
+                <td class="tc bold">FB</td>
+                <td class="tc"><span class="badge-so">Side-out</span></td>
+                <td><strong>#5 Mina Vujović</strong></td>
+                <td class="text-muted">2 Numara (Sağ Ön / PÇ) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6812s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-26" class="ralli-row" onclick="playRally(6836, '5-26', '12-14', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">26</td>
+                <td class="tc mono text-muted">113:56</td>
+                <td class="tc bold w-t2">12-14</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">3 Numara (Orta) · Hücum Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6836s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+            <tr id="ralli-row-5-27" class="ralli-row" onclick="playRally(6863, '5-27', '12-15', 'VB', '#3 Güz Özerol')">
+                <td class="tc bold">27</td>
+                <td class="tc mono text-muted">114:23</td>
+                <td class="tc bold w-t2">12-15</td>
+                <td class="tc bold">VB</td>
+                <td class="tc"><span class="badge-bp">Break Point</span></td>
+                <td><strong>#3 Güz Özerol</strong></td>
+                <td class="text-muted">File Üstü Blok · Blok Sayısı</td>
+                <td class="tc">
+                    <button class="btn-play">▶ Oynat</button>
+                    <a href="https://www.youtube.com/watch?v=xlsAiYZGAC0&t=6863s" target="_blank" class="btn-yt" onclick="event.stopPropagation()">YT</a>
+                </td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player;
+let activeRowId = null;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        videoId: 'xlsAiYZGAC0',
+        playerVars: {
+            start: 1200,
+            autoplay: 0,
+            controls: 1,
+            rel: 0,
+            playsinline: 1
+        }
+    });
+}
+
+function playRally(seconds, rowKey, score, winner, player_desc) {
+    if (player && player.seekTo) {
+        player.seekTo(seconds, true);
+        player.playVideo();
+    }
+    
+    document.getElementById('info-header').innerText = rowKey.split('-')[0] + '. SET · ' + rowKey.split('-')[1] + '. RALLİ';
+    document.getElementById('info-score').innerHTML = 'Skor: ' + score + ' (' + winner + ')';
+    
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    document.getElementById('info-time').innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    document.getElementById('info-player').innerText = player_desc;
+    
+    if (activeRowId) {
+        const oldRow = document.getElementById(activeRowId);
+        if (oldRow) oldRow.classList.remove('active-row');
+    }
+    const newRowId = 'ralli-row-' + rowKey;
+    const newRow = document.getElementById(newRowId);
+    if (newRow) {
+        newRow.classList.add('active-row');
+        activeRowId = newRowId;
+    }
+}
+
+function switchSet(setNo) {
+    document.querySelectorAll('.set-tab').forEach((t, idx) => {
+        t.classList.toggle('active', (idx + 1) === setNo);
+    });
+    document.querySelectorAll('.set-container').forEach((c, idx) => {
+        c.style.display = (idx + 1) === setNo ? 'block' : 'none';
+    });
+}
+</script>
+
+</body>
+</html>
