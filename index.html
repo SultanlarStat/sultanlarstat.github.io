@@ -65,8 +65,9 @@
                              .hero .tlogo { width:34px; height:34px; padding:3px; } .hero .lang { margin-left:4px; } .hero h1 { font-size:21px; } .hero .x span { display:none; } .hero .ball { width:38px; height:38px; }
                              .hero .kicker { font-size:11px; letter-spacing:.06em; white-space:nowrap; } }
 
-  .filters { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:10px; }
-  @media (max-width:640px) { .filters { grid-template-columns:1fr 1fr; } }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+  .filters > div { flex:1 1 170px; min-width:0; } .filters > div.dar { flex:0 0 140px; } .filters > div.genis { flex:1.6 1 220px; }   /* Evre kısa: yer Hafta'ya */
+  @media (max-width:640px) { .filters { display:grid; grid-template-columns:1fr 1fr; } }
   /* sekmeler: Sayılar ve dig'ler / En uzun ralliler */
   .tabs { display:flex; gap:4px; margin:0 0 14px; border-bottom:1px solid var(--line); overflow-x:auto; }
   .tab { background:none; border:0; border-bottom:3px solid transparent; border-radius:0; margin-bottom:-1px;
@@ -223,9 +224,11 @@
   </div>
   <div class="filters">
     <div><label for="team" data-t="team">Takım</label><select id="team"></select></div>
-    <div><label for="week" data-t="week">Hafta</label><select id="week"></select></div>
+    <div class="genis"><label for="week" data-t="week">Hafta</label><select id="week"></select></div>
     <div class="only-sayi"><label for="match" data-t="match">Maç</label><select id="match"></select></div>
     <div class="only-sayi"><label for="pl" data-t="player">Oyuncu</label><select id="pl"></select></div>
+    <div class="only-sayi dar"><label for="evre" data-t="evre">Evre</label>
+      <select id="evre"><option value="" data-t="evre_hepsi">Hepsi</option><option value="so" data-t="evre_so">Side-out</option><option value="bp" data-t="evre_bp">Break point</option></select></div>
     <div class="only-uzun"><label for="kac" data-t="kac">Kaç ralli</label>
       <select id="kac"><option>10</option><option selected>20</option><option>50</option></select></div>
   </div>
@@ -344,7 +347,7 @@ const I18N = {
        points: n => `${n} sayı`, digs: n => `${n} dig`, n_hucum: n => `${n} hücum sayısı`, n_arka: n => `${n} arka sıra hücum sayısı`, n_blok: n => `${n} blok sayısı`, n_ace: n => `${n} Ace`, withvideo: n => `${n} tanesinin videosu var`,
        empty: 'Bu seçimde sayı yok.', set: n => `${n}. set`, novid: 'video yok', copied: 'Link kopyalandı',
        share_x: "X'te paylaş", sec: 'sn', lang_btn: 'EN',
-       tab_sayi: "Sayılar ve dig'ler", tab_uzun: 'En uzun ralliler', all_teams: 'Bütün takımlar', week: 'Hafta',
+       tab_sayi: "Sayılar ve dig'ler", tab_uzun: 'En uzun ralliler', all_teams: 'Bütün takımlar', week: 'Hafta', evre: 'Evre', evre_hepsi: 'Hepsi', evre_so: 'Side-out', evre_bp: 'Break point',
        all_season: 'Bütün sezon', upto: (n, c) => `${n}. haftaya kadar ${c}`.trim(), latest_week: (n, r, ek) => `Son hafta (${n}. hafta · ${r}${ek ? ` + ${ek} maç` : ''})`, week_n: (n, r) => `${n}. hafta · ${r}`,
        w_one: k => `(öne alınan ${k} maç)`,
        w_sapan: xs => '(' + xs.map(x => `+ ${x.d}'de ${x.tur === 'ertelenen' ? 'ertelenen' : 'öne alınan'} 1 maç`).join(', ') + ')', kac: 'Kaç ralli',
@@ -368,7 +371,7 @@ const I18N = {
        n_hucum: n => `${n} attack point${n === 1 ? '' : 's'}`, n_arka: n => `${n} back-row attack point${n === 1 ? '' : 's'}`, n_blok: n => `${n} block point${n === 1 ? '' : 's'}`, n_ace: n => `${n} ace${n === 1 ? '' : 's'}`,
        withvideo: n => `${n} with video`, empty: 'Nothing in this selection.', set: n => `Set ${n}`,
        novid: 'no video', copied: 'Link copied', share_x: 'Share on X', sec: 's', lang_btn: 'TR',
-       tab_sayi: 'Points & digs', tab_uzun: 'Longest rallies', all_teams: 'All teams', week: 'Week',
+       tab_sayi: 'Points & digs', tab_uzun: 'Longest rallies', all_teams: 'All teams', week: 'Week', evre: 'Phase', evre_hepsi: 'All', evre_so: 'Side-out', evre_bp: 'Break point',
        all_season: 'Whole season', upto: (n, c) => `${c} through week ${n}`.trim(), latest_week: (n, r, ek) => `Latest week (week ${n} · ${r}${ek ? ` + ${ek} match${ek > 1 ? 'es' : ''}` : ''})`, week_n: (n, r) => `Week ${n} · ${r}`,
        w_one: k => `(${k} match${k > 1 ? 'es' : ''} brought forward)`,
        w_sapan: xs => '(' + xs.map(x => `+ 1 ${x.tur === 'ertelenen' ? 'postponed' : 'brought-forward'} match on ${x.d}`).join(', ') + ')', kac: 'How many',
@@ -420,7 +423,7 @@ const weekOk = r => !$('week').value || ($('week').value === LAST ? SON && (r.ha
 // tek bir sayının kimliği (linkte an=): maç_set_skor_tür
 const clipId = r => `${r.mac_id}_${r.set}_${r.skor}_${fold(r.tur)}`;
 
-// seçim adreste: ?takim=&mac=&oyuncu=&tur= (sayfa yenilenmeden güncellenir; link paylaşılınca aynı seçim açılır)
+// seçim adreste: ?takim=&mac=&oyuncu=&tur=&evre= (sayfa yenilenmeden güncellenir; link paylaşılınca aynı seçim açılır)
 // kart sürümü: X önizlemeyi adrese göre günlerce saklıyor; kapak.png değişince KART ve kapak.png?v= birlikte artırılır,
 // yeni paylaşılan linkler yeni görselle çıkar (21.11.2026)
 const KART = 2;
@@ -435,6 +438,7 @@ function stateUrl(an, noTeam) {          // noTeam: takım sayfasının adresind
   else {
     if ($('match').value) q.set('mac', $('match').value);
     if ($('pl').value) q.set('oyuncu', latin($('pl').value));
+    if ($('evre').value) q.set('evre', $('evre').value);
     const ty = [...document.querySelectorAll('.types input')];
     if (ty.some(x => !x.checked)) q.set('tur', ty.filter(x => x.checked && !x.disabled).map(x => fold(x.value)).join(','));
   }
@@ -480,6 +484,8 @@ function applyUrl() {
     const want = q.get('tur').split(',').map(fold);
     document.querySelectorAll('.types input').forEach(x => x.checked = want.includes(fold(x.value)));
   }
+  const ev = fold(q.get('evre') || '');
+  if (['so', 'bp'].includes(ev)) $('evre').value = ev;
   arkaSync();
   players();
   pick($('pl'), q.get('oyuncu'));
@@ -528,12 +534,14 @@ function expand(d) {
     return {mac_id, tarih, ev, dep, video, hafta, set, skor, hucum, temas, kazanan: side ? dep : ev, oyuncu: '',
             tur: 'Ralli', saniye: sec, bitis: end, sinir: nx ?? null};
   });
-  return d.satirlar.map(([mi, set, skor, side, pi, ti, sec, end, nx, arka]) => {
+  return d.satirlar.map(([mi, set, skor, side, pi, ti, sec, end, nx, arka, bp]) => {
     const [mac_id, tarih, ev, dep, video, hafta] = d.maclar[mi];
     return {mac_id, tarih, ev, dep, video, hafta, set, skor, takim: side ? dep : ev, oyuncu: d.oyuncular[pi],
-            tur: d.turler[ti], saniye: sec, bitis: end, sinir: nx ?? null, arka: !!arka};
+            tur: d.turler[ti], saniye: sec, bitis: end, sinir: nx ?? null, arka: !!arka, bp: bp ?? null};
   });
 }
+// evre (2.12.2026): temasın takımı servis atarken break point, karşılarken side-out; bilinmiyorsa sadece "Hepsi"de
+const evreOk = r => { const e = $('evre').value; return !e || (r.bp !== null && (e === 'bp') === !!r.bp); };
 // tür seçimi: "Arka sıra" hücumun alt kümesi (Hücum seçiliyken arka sıra hücumları zaten içinde)
 const typeOk = (r, types) => types.includes(r.tur) || (r.arka && types.includes('Arka'));
 
@@ -586,7 +594,7 @@ function matches() {
 function players() {
   const team = $('team').value, m = $('match').value, n = new Map();
   const types = [...document.querySelectorAll('.types input:checked')].map(x => x.value);
-  ROWS.filter(r => (team === ALL || r.takim === team) && weekOk(r) && (!m || r.mac_id === m))
+  ROWS.filter(r => (team === ALL || r.takim === team) && weekOk(r) && (!m || r.mac_id === m) && evreOk(r))
       .forEach(r => n.set(r.oyuncu, (n.get(r.oyuncu) || 0) + (typeOk(r, types) ? 1 : 0)));
   const list = [...n].sort((a, b) => b[1] - a[1]);
   opts($('pl'), [['', t('all_players')], ...list.map(([p, c]) => [p, `${p} (${c})`])], true);
@@ -655,7 +663,7 @@ function render() {
   const team = $('team').value, m = $('match').value, p = $('pl').value;
   const types = [...document.querySelectorAll('.types input:checked')].map(x => x.value);
   SHOWN = ROWS.filter(r => (team === ALL || r.takim === team) && weekOk(r) && (!m || r.mac_id === m) &&
-                           (!p || r.oyuncu === p) && typeOk(r, types));
+                           (!p || r.oyuncu === p) && typeOk(r, types) && evreOk(r));
   const vid = SHOWN.filter(r => r.saniye !== null).length;
   $('summary').textContent = `${counts(SHOWN)} · ${t('withvideo', vid)}`;
   if (!SHOWN.length) { $('list').innerHTML = `<div class="msg">${t('empty')}</div>`; syncUrl(); return; }
@@ -845,6 +853,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
 });
 $('match').onchange = () => { CUR = -1; players(); render(); };
 $('pl').onchange = () => { CUR = -1; render(); if ($('pl').value) gc('oyuncu/' + $('pl').value); };
+$('evre').onchange = () => { CUR = -1; players(); render(); if ($('evre').value) gc('evre/' + $('evre').value); };
 // Arka sıra Hücum'un alt kümesi: Hücum seçiliyken işaretli ve kilitli (gri); Hücum kaldırılınca o da kalkar, ayrıca
 // seçilebilir (sadece arka sıra hücumları)
 function arkaSync() {
