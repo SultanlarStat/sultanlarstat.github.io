@@ -292,7 +292,7 @@
       <div class="notes" style="grid-column:auto; align-items:end"><label><input type="checkbox" id="o_kt"> <span data-t="oz_kt">Kritik an</span></label></div>
     </div>
     <div class="alt"><span id="o_not" data-t="oz_not">Evre, rotasyon ve ralliyi alan, aramaya uyan temasın takımına göre.</span>
-      <button id="o_temizle" data-t="oz_temizle">Temizle</button></div>
+      <span><a href="yardim.html#arama" target="_self" data-t="oz_yardim">Nasıl kullanılır?</a> <button id="o_temizle" data-t="oz_temizle">Temizle</button></span></div>
   </details>
 
   <details class="info">
@@ -439,11 +439,11 @@ const I18N = {
        len: (h, m) => `${h} hücum · ${m} temas`, rank: k => `En uzun ${k}. ralli`, rallies: n => `${n} ralli`,
        uzun_sum: n => `En uzun ${n} ralli · hücum sayısına göre, eşitlikte temas`, h_date: 'Tarih', h_match: 'Maç',
        h_set: 'Set · skor', h_len: 'Uzunluk', h_won: 'Kazanan',
-       tab_ara: 'Arama', ara_pick: 'Yukarıdan bir arama seç: ralliler listelenir, satıra tıklayınca video o ralliden başlar.',
+       tab_ara: 'Arama', ara_pick: 'Yukarıdan bir arama seç: ralliler listelenir, satıra tıklayınca video o ralliden başlar. <a href="yardim.html#arama" target="_self">Nasıl kullanılır?</a>',
        ara_won: k => `ralliyi ${k} aldı`, n_blok_temas: n => `${n} blok teması`,
        oz_baslik: 'Özel arama', oz_ne_h: 'Ne', oz_kim_h: 'Kim', oz_ralli_h: 'Ralli', oz_ne: 'Beceri', oz_ha: 'Hücum anı',
        oz_ps: 'Pası atan', oz_oy: 'Oyuncu', oz_mv: 'Mevki', oz_kr: 'Karşısındaki oyuncu', oz_st: 'Set', oz_rot: 'Rotasyon',
-       oz_kz: 'Ralliyi alan', oz_hc: 'Ralli uzunluğu', oz_kt: 'Kritik an', oz_temizle: 'Temizle', hepsi: 'Hepsi',
+       oz_kz: 'Ralliyi alan', oz_hc: 'Ralli uzunluğu', oz_kt: 'Kritik an', oz_temizle: 'Temizle', hepsi: 'Hepsi', oz_yardim: 'Nasıl kullanılır?',
        oz_not: 'Evre, rotasyon ve ralliyi alan, aramaya uyan temasın takımına göre. Kritik an: bir takım 20\'ye ulaşmış (netice setinde 12), fark en çok 2.',
        oz_pick: 'Bir beceri ya da ralli filtresi seç.', oz_sec: 'Özel arama', oz_pas: k => `pas: ${k}`, oz_karsi: k => `karşısında: ${k}`,
        toomany: n => `İlk ${n} satır gösteriliyor; takım, hafta ya da maç seçerek daraltın.`,
@@ -470,11 +470,11 @@ const I18N = {
        len: (h, m) => `${h} attacks · ${m} contacts`, rank: k => `Longest rally #${k}`,
        rallies: n => `${n} rall${n === 1 ? 'y' : 'ies'}`, uzun_sum: n => `Longest ${n} rallies · by attacks, then contacts`,
        h_date: 'Date', h_match: 'Match', h_set: 'Set · score', h_len: 'Length', h_won: 'Won by',
-       tab_ara: 'Search', ara_pick: 'Pick a search above: the rallies are listed, click a row and the video starts at that rally.',
+       tab_ara: 'Search', ara_pick: 'Pick a search above: the rallies are listed, click a row and the video starts at that rally. <a href="yardim.html#arama" target="_self">How to use it?</a>',
        ara_won: k => `rally won by ${k}`, n_blok_temas: n => `${n} block touches`,
        oz_baslik: 'Custom search', oz_ne_h: 'What', oz_kim_h: 'Who', oz_ralli_h: 'Rally', oz_ne: 'Skill', oz_ha: 'Attack phase',
        oz_ps: 'Set by', oz_oy: 'Player', oz_mv: 'Position', oz_kr: 'Opponent player', oz_st: 'Set', oz_rot: 'Rotation',
-       oz_kz: 'Rally won by', oz_hc: 'Rally length', oz_kt: 'Crunch time', oz_temizle: 'Clear', hepsi: 'All',
+       oz_kz: 'Rally won by', oz_hc: 'Rally length', oz_kt: 'Crunch time', oz_temizle: 'Clear', hepsi: 'All', oz_yardim: 'How to use it?',
        oz_not: 'Phase, rotation and rally winner are from the side of the matching contact. Crunch time: a team has reached 20 (12 in the deciding set), margin at most 2.',
        oz_pick: 'Pick a skill or a rally filter.', oz_sec: 'Custom search', oz_pas: k => `set by ${k}`, oz_karsi: k => `vs ${k}`,
        toomany: n => `Showing the first ${n} rows; pick a team, week or match to narrow down.`,

@@ -89,6 +89,7 @@
 
 <nav class="toc">
   <a href="#ekran"><span class="l-tr">Ekran</span><span class="l-en">The screen</span></a>
+  <a href="#arama"><span class="l-tr">Arama</span><span class="l-en">Search</span></a>
   <a href="#tam"><span class="l-tr">Tam ekran</span><span class="l-en">Full screen</span></a>
   <a href="#zaman"><span class="l-tr">Video servisten başlamıyorsa</span><span class="l-en">Clip not starting at the serve</span></a>
   <a href="#dogruluk"><span class="l-tr">Zamanlama ne kadar doğru?</span><span class="l-en">How accurate is the timing?</span></a>
@@ -113,7 +114,7 @@
   <figcaption class="l-en">Numbers are explained below. Desktop screen; on a phone the same controls stack vertically. Tap the image to enlarge.</figcaption>
 </figure>
 <ol class="keys l-tr">
-  <li><b class="n">1</b><span><b>Sekmeler.</b> Sayılar ve dig'ler ya da en uzun ralliler (en az 4 hücumlu ralliler, hücum sayısına göre).</span></li>
+  <li><b class="n">1</b><span><b>Sekmeler.</b> Sayılar ve dig'ler, en uzun ralliler (en az 4 hücumlu ralliler, hücum sayısına göre) ya da <a href="#arama">Arama</a>.</span></li>
   <li><b class="n">2</b><span><b>Takım.</b> Bütün takımlar ya da bir takım; takım seçiliyken başlıkta takımın logosu çıkar.</span></li>
   <li><b class="n">3</b><span><b>Hafta.</b> Bütün sezon, son hafta ya da belli bir hafta.</span></li>
   <li><b class="n">4</b><span><b>Maç.</b> Seçili takımın / haftanın maçları; videosu olmayan maçta "video yok" yazar.</span></li>
@@ -133,7 +134,7 @@
   <li><b class="n">18</b><span><b>EN / TR.</b> Dil; tarayıcıda hatırlanır.</span></li>
 </ol>
 <ol class="keys l-en">
-  <li><b class="n">1</b><span><b>Tabs.</b> Points and digs, or the longest rallies (rallies with at least 4 attacks, ranked by attacks).</span></li>
+  <li><b class="n">1</b><span><b>Tabs.</b> Points and digs, the longest rallies (rallies with at least 4 attacks, ranked by attacks) or <a href="#arama">Search</a>.</span></li>
   <li><b class="n">2</b><span><b>Team.</b> All teams or one team; with a team selected, its logo appears in the header.</span></li>
   <li><b class="n">3</b><span><b>Week.</b> Whole season, latest week or a given week.</span></li>
   <li><b class="n">4</b><span><b>Match.</b> Matches of the selected team / week; matches without video say "no video".</span></li>
@@ -152,6 +153,73 @@
   <li><b class="n">17</b><span><b>?</b> This page. On a narrow phone screen, the "Help" link at the end of the intro text.</span></li>
   <li><b class="n">18</b><span><b>EN / TR.</b> Language; remembered in this browser.</span></li>
 </ol>
+
+<h2 id="arama"><span class="l-tr">Arama</span><span class="l-en">Search</span></h2>
+<div class="l-tr">
+<p>Arama sekmesinde sezonun bütün rallileri, ralli içindeki her temasla (servis, karşılama, pas, hücum, blok, dig) aranır.
+  Sonuç bir ralli listesidir: satıra tıklayınca video o rallinin servisinden başlar; <b>Sırayla oynat</b>, Önceki / Sonraki,
+  tam ekran ve <b>Listeyi paylaş</b> öbür sekmelerdeki gibi çalışır. Takım, hafta ve maç seçimi aramayı daraltır. Videosu
+  olmayan ralliler soluk görünür.</p>
+<h3>Hazır aramalar</h3>
+<p>Tek dokunuşla: Ace, servis hatası, hücum hatası, blok sayısı, blok out, pas hatası, dublaj (kendi hücumu rakip bloğuna
+  çarpıp dönen topun kurtarılması), dig karşıya, 2+ blok temaslı ralli, kötü karşılamadan sayı, overpass (karşılama
+  karşıya geçti, rakip hemen sayı aldı), 4+ hücumlu ralli. Seçilen aramanın tanımı düğmelerin altında yazar; aynı düğmeye
+  yeniden basınca seçim kalkar. Takım seçiliyse o takımın yaptıkları gelir (blok out'ta bloğa çıkan takım).</p>
+<h3>Özel arama (tablet ve bilgisayarda)</h3>
+<p>Hazır aramaların altındaki <b>Özel arama</b> bölümünü aç. Telefonda bu bölüm görünmez, ama bilgisayarda kurulup
+  paylaşılan bir arama telefonda da açılır. Kutuların hepsi isteğe bağlı; boş kalan "hepsi" demektir.</p>
+<ol class="steps">
+  <li><b>Ne.</b> Beceriyi seç: servis, karşılama, pas, hücum, blok, dig, dublaj, freeball. Altında becerinin notları çıkar
+    (ör. hücumda # sayı, / bloklandı, = hata); işaretlediklerin aranır, hiçbiri işaretli değilse hepsi. Hücumda iki seçenek
+    daha var: <b>Hücum anı</b> (karşılamadan sonraki ilk hücum ya da kontra) ve <b>Pası atan</b>.</li>
+  <li><b>Kim.</b> Oyuncu ya da mevki. <b>Karşısındaki oyuncu</b> ikili aramalar için: serviste karşılayan, hücumda
+    bloklayan ya da kurtaran, blokta ve dig'de hücum eden. Bu durumda satırda iki oyuncunun da notu yazar.</li>
+  <li><b>Ralli.</b> Set (5. set netice seti), evre (side-out / break point), rotasyon (P1–P6: pasörün bulunduğu bölge),
+    ralliyi alan, ralli uzunluğu (en az kaç hücum) ve kritik an (bir takım 20'ye ulaşmış, netice setinde 12, fark en çok 2).
+    Evre, rotasyon ve ralliyi alan, aranan temasın takımına göre. Beceri seçmeden yalnız bunlarla da aranabilir.</li>
+  <li><b>Temizle</b> bütün kutuları boşaltır. Hazır bir aramaya basınca özel arama da temizlenir.</li>
+</ol>
+<p><b>Örnekler</b> (bütün sezon): <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=S&amp;ont=s&amp;okt=1" target="_self">kritik anda Ace</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;orot=1&amp;oev=bp&amp;okz=o" target="_self">P1'de kazanılan break point'ler</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=A&amp;ont=s&amp;oha=kontra&amp;ohc=3" target="_self">3+ hücumlu rallilerde kontra sayıları</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=A&amp;ont=s&amp;omv=5" target="_self">pasörlerin hücum sayıları</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=B&amp;ont=s&amp;ost=5" target="_self">netice setinde blok sayıları</a>.
+  İkili arama için: Beceri <b>Blok</b>, Oyuncu bloklayan, not <b># blok sayısı</b>, Hücum eden rakip oyuncu; ya da tersinden
+  Beceri <b>Hücum</b>, not <b>/ bloklandı</b>, Bloklayan / kurtaran.</p>
+</div>
+<div class="l-en">
+<p>The Search tab searches every rally of the season, contact by contact (serve, reception, set, attack, block, dig). The
+  result is a list of rallies: click a row and the video starts at that rally's serve; <b>Play next</b>, Prev / Next, full
+  screen and <b>Share list</b> work as in the other tabs. Team, week and match narrow the search. Rallies without video are
+  dimmed.</p>
+<h3>Quick searches</h3>
+<p>One tap: aces, service errors, attack errors, block points, block outs, setting errors, block cover (digging your own
+  attack back off the opponent block), dig over the net, rallies with 2+ block touches, kill after poor reception, overpass
+  kills, rallies with 4+ attacks. The definition appears under the buttons; tap the same button again to clear it. With a
+  team selected you get what that team did (for block outs, the blocking team).</p>
+<h3>Custom search (tablet and computer)</h3>
+<p>Open <b>Custom search</b> under the quick searches. It is hidden on phones, but a search built on a computer and shared
+  also opens on a phone. Every box is optional; an empty box means "all".</p>
+<ol class="steps">
+  <li><b>What.</b> Pick a skill: serve, reception, set, attack, block, dig, block cover, freeball. Its grades appear below
+    (e.g. for attacks # kill, / blocked, = error); ticked grades are searched, none ticked means all. Attacks have two more
+    options: <b>Attack phase</b> (first attack after reception or counter-attack) and <b>Set by</b>.</li>
+  <li><b>Who.</b> Player or position. <b>Opponent player</b> is for head-to-head searches: the receiver for serves, the
+    blocker or digger for attacks, the attacker for blocks and digs. The row then shows both players' grades.</li>
+  <li><b>Rally.</b> Set (set 5 is the deciding set), phase (side-out / break point), rotation (P1–P6: the setter's zone),
+    rally winner, rally length (minimum attacks) and crunch time (a team has reached 20, 12 in the deciding set, margin at
+    most 2). Phase, rotation and winner are from the side of the searched contact. You can also search with these alone,
+    without a skill.</li>
+  <li><b>Clear</b> empties every box. Tapping a quick search clears the custom search too.</li>
+</ol>
+<p><b>Examples</b> (whole season): <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=S&amp;ont=s&amp;okt=1" target="_self">aces at crunch time</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;orot=1&amp;oev=bp&amp;okz=o" target="_self">break points won in P1</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=A&amp;ont=s&amp;oha=kontra&amp;ohc=3" target="_self">counter-attack kills in rallies with 3+ attacks</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=A&amp;ont=s&amp;omv=5" target="_self">setters' attack points</a> ·
+  <a href="./?mod=ara&amp;takim=hepsi&amp;hafta=&amp;ara=ozel&amp;one=B&amp;ont=s&amp;ost=5" target="_self">block points in the deciding set</a>.
+  Head to head: skill <b>Block</b>, the blocker as player, grade <b># block point</b>, the opposing attacker as opponent
+  player; or the other way round: skill <b>Attack</b>, grade <b>/ blocked</b>, blocker / digger.</p>
+</div>
 
 <h2 id="tam"><span class="l-tr">Tam ekran</span><span class="l-en">Full screen</span></h2>
 <figure>
