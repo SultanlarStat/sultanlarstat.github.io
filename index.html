@@ -89,6 +89,17 @@
   .arow.on { box-shadow:inset 3px 0 0 var(--acc); }
   .arow.click:focus-visible { outline:2px solid var(--acc); outline-offset:-2px; }
   @media (max-width:640px) { .arow { grid-template-columns:44px 52px 1fr auto; } .arow .kz { display:none; } }
+  /* özel arama: yalnız tablet / bilgisayar (telefonda bu kadar seçenek sığmıyor; linkle gelen arama yine çalışır) */
+  .ozel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin:0 0 12px; }
+  .ozel summary { cursor:pointer; font-weight:600; }
+  .ozel.on summary { color:var(--acc); }
+  .ozel .grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px 10px; margin:10px 0 4px; }
+  .ozel h4 { grid-column:1 / -1; margin:6px 0 -2px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--acc); }
+  .ozel .notes { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px; min-height:22px; }
+  .ozel .notes label { display:inline-flex; gap:5px; align-items:center; color:var(--fg); font-size:13.5px; margin:0; }
+  .ozel .alt { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px; color:var(--mute); font-size:12.5px; }
+  .ozel select:disabled { opacity:.4; }
+  @media (max-width:899px) { .ozel { display:none; } }
   /* en uzun ralliler listesi */
   .urow { display:grid; grid-template-columns:34px 86px 1fr 104px 180px 150px auto; gap:10px; align-items:center;
           padding:8px 6px; border-radius:6px; font-size:14px; }
@@ -258,6 +269,31 @@
 
   <div class="presets only-ara" id="presets"></div>
   <p class="pdesc only-ara" id="pdesc"></p>
+  <details class="ozel only-ara" id="ozel">
+    <summary data-t="oz_baslik">Özel arama</summary>
+    <div class="grid">
+      <h4 data-t="oz_ne_h">Ne</h4>
+      <div><label for="o_ne" data-t="oz_ne">Beceri</label><select id="o_ne"></select></div>
+      <div><label for="o_ha" data-t="oz_ha">Hücum anı</label><select id="o_ha"></select></div>
+      <div><label for="o_ps" data-t="oz_ps">Pası atan</label><select id="o_ps"></select></div>
+      <div></div>
+      <div class="notes" id="o_nt"></div>
+      <h4 data-t="oz_kim_h">Kim</h4>
+      <div><label for="o_oy" data-t="oz_oy">Oyuncu</label><select id="o_oy"></select></div>
+      <div><label for="o_mv" data-t="oz_mv">Mevki</label><select id="o_mv"></select></div>
+      <div><label for="o_kr" id="o_kr_l" data-t="oz_kr">Karşısındaki oyuncu</label><select id="o_kr"></select></div>
+      <div></div>
+      <h4 data-t="oz_ralli_h">Ralli</h4>
+      <div><label for="o_st" data-t="oz_st">Set</label><select id="o_st"></select></div>
+      <div><label for="o_ev" data-t="evre">Evre</label><select id="o_ev"></select></div>
+      <div><label for="o_rot" data-t="oz_rot">Rotasyon</label><select id="o_rot"></select></div>
+      <div><label for="o_kz" data-t="oz_kz">Ralliyi alan</label><select id="o_kz"></select></div>
+      <div><label for="o_hc" data-t="oz_hc">Ralli uzunluğu</label><select id="o_hc"></select></div>
+      <div class="notes" style="grid-column:auto; align-items:end"><label><input type="checkbox" id="o_kt"> <span data-t="oz_kt">Kritik an</span></label></div>
+    </div>
+    <div class="alt"><span id="o_not" data-t="oz_not">Evre, rotasyon ve ralliyi alan, aramaya uyan temasın takımına göre.</span>
+      <button id="o_temizle" data-t="oz_temizle">Temizle</button></div>
+  </details>
 
   <details class="info">
     <summary><span class="l-tr">Video tam servisten başlamıyor mu? Reklam mı çıkıyor? Video açılmıyor mu? iPhone'da tam ekran?</span><span class="l-en">Clip not starting at the serve? Seeing ads? Video not available? Full screen on iPhone?</span></summary>
@@ -405,6 +441,11 @@ const I18N = {
        h_set: 'Set · skor', h_len: 'Uzunluk', h_won: 'Kazanan',
        tab_ara: 'Arama', ara_pick: 'Yukarıdan bir arama seç: ralliler listelenir, satıra tıklayınca video o ralliden başlar.',
        ara_won: k => `ralliyi ${k} aldı`, n_blok_temas: n => `${n} blok teması`,
+       oz_baslik: 'Özel arama', oz_ne_h: 'Ne', oz_kim_h: 'Kim', oz_ralli_h: 'Ralli', oz_ne: 'Beceri', oz_ha: 'Hücum anı',
+       oz_ps: 'Pası atan', oz_oy: 'Oyuncu', oz_mv: 'Mevki', oz_kr: 'Karşısındaki oyuncu', oz_st: 'Set', oz_rot: 'Rotasyon',
+       oz_kz: 'Ralliyi alan', oz_hc: 'Ralli uzunluğu', oz_kt: 'Kritik an', oz_temizle: 'Temizle', hepsi: 'Hepsi',
+       oz_not: 'Evre, rotasyon ve ralliyi alan, aramaya uyan temasın takımına göre. Kritik an: bir takım 20\'ye ulaşmış (netice setinde 12), fark en çok 2.',
+       oz_pick: 'Bir beceri ya da ralli filtresi seç.', oz_sec: 'Özel arama', oz_pas: k => `pas: ${k}`, oz_karsi: k => `karşısında: ${k}`,
        toomany: n => `İlk ${n} satır gösteriliyor; takım, hafta ya da maç seçerek daraltın.`,
        lead: d => `Takım, maç ve oyuncu seç; hücum sayısı, blok sayısı, Ace ve dig'lerin listesi gelir. Satıra tıklayınca ` +
                   `video o ralliden başlar, Önceki / Sonraki ile sayılar arasında geçilir. Son güncelleme ${d}.`},
@@ -431,6 +472,11 @@ const I18N = {
        h_date: 'Date', h_match: 'Match', h_set: 'Set · score', h_len: 'Length', h_won: 'Won by',
        tab_ara: 'Search', ara_pick: 'Pick a search above: the rallies are listed, click a row and the video starts at that rally.',
        ara_won: k => `rally won by ${k}`, n_blok_temas: n => `${n} block touches`,
+       oz_baslik: 'Custom search', oz_ne_h: 'What', oz_kim_h: 'Who', oz_ralli_h: 'Rally', oz_ne: 'Skill', oz_ha: 'Attack phase',
+       oz_ps: 'Set by', oz_oy: 'Player', oz_mv: 'Position', oz_kr: 'Opponent player', oz_st: 'Set', oz_rot: 'Rotation',
+       oz_kz: 'Rally won by', oz_hc: 'Rally length', oz_kt: 'Crunch time', oz_temizle: 'Clear', hepsi: 'All',
+       oz_not: 'Phase, rotation and rally winner are from the side of the matching contact. Crunch time: a team has reached 20 (12 in the deciding set), margin at most 2.',
+       oz_pick: 'Pick a skill or a rally filter.', oz_sec: 'Custom search', oz_pas: k => `set by ${k}`, oz_karsi: k => `vs ${k}`,
        toomany: n => `Showing the first ${n} rows; pick a team, week or match to narrow down.`,
        lead: d => `Pick a team, match and player to list attack points, block points, aces and digs. Click a row and ` +
                   `the video starts at that rally; use Prev / Next to step through. Last update ${d}.`},
@@ -490,7 +536,7 @@ function stateUrl(an, noTeam) {          // noTeam: takım sayfasının adresind
   if (MODE === 'uzun') { if ($('kac').value !== '20') q.set('kac', $('kac').value); }
   else if (MODE === 'ara') {
     if ($('match').value) q.set('mac', $('match').value);
-    if (PRESET) q.set('ara', PRESET);
+    if (PRESET === 'ozel') ozUrl(q); else if (PRESET) q.set('ara', PRESET);
   }
   else {
     if ($('match').value) q.set('mac', $('match').value);
@@ -527,7 +573,8 @@ function syncUrl() { showLogo(); try { history.replaceState(null, '', stateUrl()
 function applyUrl() {
   const q = new URLSearchParams(location.search);
   MODE = ['uzun', 'ara'].includes(q.get('mod')) ? q.get('mod') : 'sayi';
-  PRESET = PRESETS.some(p => p.k === q.get('ara')) ? q.get('ara') : '';
+  PRESET = PRESETS.some(p => p.k === q.get('ara')) || q.get('ara') === 'ozel' ? q.get('ara') : '';
+  if (PRESET === 'ozel') { if (ARA) ozUygula(q); else OZ_Q = q; }
   chips();
   showMode();
   if (['hepsi', 'all', '*'].includes(fold(q.get('takim') || ''))) $('team').value = ALL;
@@ -719,6 +766,158 @@ function renderUzun() {
   bindRows();
 }
 
+
+// ---- Özel arama (kullanıcı, 29.12.2026; yalnız geniş ekranda paneli var) ----
+// beceriler ve notları (VolleyStation notları; anlamları kayıttaki sonraki temastan doğrulandı)
+const NOT_HARF = {'#': 's', '+': 'p', '!': 'o', '-': 'k', '/': 'g', '=': 'h'};   // linkte
+const HARF_NOT = Object.fromEntries(Object.entries(NOT_HARF).map(([a, b]) => [b, a]));
+const KAL = {tr: {'#': 'mükemmel', '+': 'iyi', '!': 'orta', '-': 'kötü', '/': 'karşıya geçti', '=': 'hata'},
+             en: {'#': 'perfect', '+': 'good', '!': 'fair', '-': 'poor', '/': 'went over', '=': 'error'}};
+const BECERI = [
+  {k: 'S', tr: 'Servis', en: 'Serve', kr: ['Karşılayan', 'Receiver'], ileri: true,
+   n: {tr: {'#': 'Ace', '+': 'rakip kötü karşıladı', '!': 'rakip orta karşıladı', '-': 'rakip pozitif karşıladı', '/': 'karşılama karşıya geçti', '=': 'hata'},
+       en: {'#': 'ace', '+': 'poor reception', '!': 'fair reception', '-': 'positive reception', '/': 'reception went over', '=': 'error'}}},
+  {k: 'R', tr: 'Karşılama', en: 'Reception', kr: ['Servis atan', 'Server'], n: KAL},
+  {k: 'E', tr: 'Pas', en: 'Set', n: KAL},
+  {k: 'A', tr: 'Hücum', en: 'Attack', kr: ['Bloklayan / kurtaran', 'Blocker / digger'], ileri: true,
+   n: {tr: {'#': 'sayı', '+': 'rakip zorlandı', '!': 'bloktan döndü', '-': 'rakip oynadı', '/': 'bloklandı', '=': 'hata'},
+       en: {'#': 'kill', '+': 'opponent pressed', '!': 'came back off the block', '-': 'opponent played it', '/': 'blocked', '=': 'error'}}},
+  {k: 'B', tr: 'Blok', en: 'Block', kr: ['Hücum eden', 'Attacker'],
+   n: {tr: {'#': 'blok sayısı', '+': 'soft blok', '-': 'zayıf temas', '!': 'temas, rakip oynadı', '/': 'file', '=': 'blok out'},
+       en: {'#': 'block point', '+': 'soft block', '-': 'weak touch', '!': 'touch, opponent played it', '/': 'net', '=': 'block out'}}},
+  {k: 'D', tr: 'Dig', en: 'Dig', kr: ['Hücum eden', 'Attacker'], n: KAL},
+  {k: 'DUB', tr: 'Dublaj', en: 'Block cover', kr: ['Bloklayan', 'Blocker'], n: KAL},
+  {k: 'F', tr: 'Freeball', en: 'Freeball', kr: ['Topu gönderen', 'Sent by'], n: KAL},
+];
+const MEVKI = {5: ['Pasör', 'Setter'], 3: ['Pasör çaprazı', 'Opposite'], 2: ['Smaçör', 'Outside hitter'], 4: ['Orta', 'Middle blocker'], 1: ['Libero', 'Libero']};
+const L2 = a => a[LANG === 'en' ? 1 : 0];
+let PL = new Map(), OZ_Q = null;           // oyuncu -> {tk: takımlar, mv: mevki, pas: pas atmış}
+const OZ_ID = ['o_ne', 'o_ha', 'o_ps', 'o_oy', 'o_mv', 'o_kr', 'o_st', 'o_ev', 'o_rot', 'o_kz', 'o_hc'];
+const ozv = id => $(id).value;
+const ozNotlar = () => [...document.querySelectorAll('#o_nt input:checked')].map(x => x.value);
+const ozAktif = () => OZ_ID.some(id => ozv(id)) || $('o_kt').checked;
+const bec = () => BECERI.find(b => b.k === ozv('o_ne'));
+
+function ozDoldur() {
+  if (!ARA) return;
+  const team = $('team').value, b = bec();
+  const ad = (f) => [...PL].filter(([, v]) => f(v)).map(([k]) => k).sort((a, c) => a.localeCompare(c, 'tr'));
+  const ben = v => team === ALL || v.tk.has(team);
+  opts($('o_ne'), [['', '—'], ...BECERI.map(x => [x.k, x[LANG] || x.tr])], true);
+  opts($('o_ha'), [['', t('hepsi')], ['ilk', LANG === 'en' ? 'First attack after reception' : 'Karşılamadan sonra ilk hücum'],
+                   ['kontra', LANG === 'en' ? 'Counter-attack' : 'Kontra']], true);
+  opts($('o_ps'), [['', t('hepsi')], ...ad(v => v.pas && ben(v)).map(x => [x, x])], true);
+  opts($('o_oy'), [['', t('hepsi')], ...ad(ben).map(x => [x, x])], true);
+  opts($('o_mv'), [['', t('hepsi')], ...[5, 3, 2, 4, 1].map(m => [String(m), L2(MEVKI[m])])], true);
+  opts($('o_kr'), [['', t('hepsi')], ...ad(v => team === ALL || [...v.tk].some(x => x !== team)).map(x => [x, x])], true);
+  opts($('o_st'), [['', t('hepsi')], ...[1, 2, 3, 4].map(n => [String(n), t('set', n)]), ['5', LANG === 'en' ? 'Deciding set' : 'Netice seti']], true);
+  opts($('o_ev'), [['', t('hepsi')], ['so', 'Side-out'], ['bp', 'Break point']], true);
+  opts($('o_rot'), [['', t('hepsi')], ...[1, 2, 3, 4, 5, 6].map(n => [String(n), 'P' + n])], true);
+  opts($('o_kz'), [['', t('hepsi')], ['o', LANG === 'en' ? 'Same side (won)' : 'Kendisi (kazandı)'], ['r', LANG === 'en' ? 'Opponent (lost)' : 'Rakip (kaybetti)']], true);
+  opts($('o_hc'), [['', t('hepsi')], ...[2, 3, 4, 5].map(n => [String(n), LANG === 'en' ? `${n}+ attacks` : `${n}+ hücum`])], true);
+  // notlar beceriye göre; seçili olanlar korunur
+  const eski = ozNotlar();
+  $('o_nt').innerHTML = b ? Object.entries(b.n[LANG] || b.n.tr).map(([e, l]) =>
+    `<label><input type="checkbox" value="${e}"${eski.includes(e) ? ' checked' : ''}> <b>${e}</b> ${l}</label>`).join('') : '';
+  document.querySelectorAll('#o_nt input').forEach(x => x.onchange = ozDegisti);
+  $('o_ha').disabled = $('o_ps').disabled = !b || b.k !== 'A';
+  $('o_kr').disabled = !b || !b.kr;
+  $('o_mv').disabled = !b;
+  $('o_kr_l').textContent = b && b.kr ? L2(b.kr) : t('oz_kr');
+  $('ozel').classList.toggle('on', PRESET === 'ozel');
+}
+function ozDegisti() {
+  PRESET = ozAktif() ? 'ozel' : '';
+  CUR = -1; ozDoldur(); chips(); render();
+}
+OZ_ID.forEach(id => $(id).onchange = ozDegisti);
+$('o_kt').onchange = ozDegisti;
+function ozTemizle() {
+  OZ_ID.forEach(id => $(id).value = ''); $('o_kt').checked = false; $('o_nt').innerHTML = '';
+}
+$('o_temizle').onclick = () => { ozTemizle(); ozDegisti(); };
+
+// linkte: ozel=1&one=A&ont=sk&ooy=...
+function ozUrl(q) {
+  if (PRESET !== 'ozel') return;
+  q.set('ara', 'ozel');
+  const m = {o_ne: 'one', o_ha: 'oha', o_ps: 'ops', o_oy: 'ooy', o_mv: 'omv', o_kr: 'okr', o_st: 'ost', o_ev: 'oev', o_rot: 'orot', o_kz: 'okz', o_hc: 'ohc'};
+  Object.entries(m).forEach(([id, k]) => { const v = ozv(id); if (v) q.set(k, ['o_ps', 'o_oy', 'o_kr'].includes(id) ? latin(v) : v); });
+  const nt = ozNotlar(); if (nt.length) q.set('ont', nt.map(e => NOT_HARF[e]).join(''));
+  if ($('o_kt').checked) q.set('okt', '1');
+}
+function ozUygula(q) {
+  const m = {one: 'o_ne', oha: 'o_ha', omv: 'o_mv', ost: 'o_st', oev: 'o_ev', orot: 'o_rot', okz: 'o_kz', ohc: 'o_hc'};
+  ozDoldur();
+  Object.entries(m).forEach(([k, id]) => { const v = q.get(k); if (v && [...$(id).options].some(o => o.value === v)) $(id).value = v; });
+  ozDoldur();
+  [['ops', 'o_ps'], ['ooy', 'o_oy'], ['okr', 'o_kr']].forEach(([k, id]) => pick($(id), q.get(k)));
+  const nt = (q.get('ont') || '').split('').map(c => HARF_NOT[c]).filter(Boolean);
+  document.querySelectorAll('#o_nt input').forEach(x => x.checked = nt.includes(x.value));
+  $('o_kt').checked = q.get('okt') === '1';
+  if (ozAktif()) $('ozel').open = true;
+}
+
+// aramanın tarifi (özet, alt yazı, paylaşım): "Hücum · Melissa Vargas · sayı · pas: Cansu Özbay · P1"
+function ozTarif() {
+  const b = bec(), x = [];
+  x.push(b ? (b[LANG] || b.tr) : (LANG === 'en' ? 'Rallies' : 'Ralliler'));
+  if (ozv('o_oy')) x.push(ozv('o_oy'));
+  if (ozv('o_mv') && b) x.push(L2(MEVKI[ozv('o_mv')]));
+  const nt = ozNotlar(); if (b && nt.length) x.push(nt.map(e => (b.n[LANG] || b.n.tr)[e]).join(' / '));
+  if (ozv('o_ha') && b && b.k === 'A') x.push($('o_ha').options[$('o_ha').selectedIndex].text);
+  if (ozv('o_ps') && b && b.k === 'A') x.push(t('oz_pas', ozv('o_ps')));
+  if (ozv('o_kr') && b && b.kr) x.push(t('oz_karsi', ozv('o_kr')));
+  ['o_st', 'o_ev', 'o_rot', 'o_kz', 'o_hc'].forEach(id => { if (ozv(id)) x.push($(id).options[$(id).selectedIndex].text); });
+  if ($('o_kt').checked) x.push(t('oz_kt'));
+  const s = x.join(' · ');
+  return {k: 'ozel', tr: s, en: s, dtr: '', den: ''};
+}
+
+// rallide aramaya uyan temaslar; null: uymuyor
+function ozEsle(r, team) {
+  const T = r.T, b = bec(), nt = ozNotlar(), oy = ozv('o_oy'), mv = +ozv('o_mv') || 0, kr = ozv('o_kr');
+  const sides = team === ALL ? [0, 1] : [r.ev === team ? 0 : 1];
+  const [ha, hb] = r.skor.split('-').map(Number), hb0 = ha - (r.kazside === 0), ab0 = hb - (r.kazside === 1);
+  const th = r.set === 5 ? 12 : 20, hucum = T.filter(x => x.s === 'A').length;
+  if (ozv('o_st') && String(r.set) !== ozv('o_st')) return null;
+  if ($('o_kt').checked && !(Math.max(hb0, ab0) >= th && Math.abs(hb0 - ab0) <= 2)) return null;
+  if (ozv('o_hc') && hucum < +ozv('o_hc')) return null;
+  const ralliOk = side => (!ozv('o_ev') || (ozv('o_ev') === 'bp') === (r.servis === side))
+    && (!ozv('o_rot') || String(side ? r.rotA : r.rotH) === ozv('o_rot'))
+    && (!ozv('o_kz') || (ozv('o_kz') === 'o') === (r.kazside === side));
+  if (!b) {                                   // beceri yok: ralli filtreleri (oyuncu seçiliyse rallide teması olan)
+    const s = sides.find(sd => ralliOk(sd) && (!oy || T.some(x => x.side === sd && x.p === oy)));
+    return s === undefined ? null : {i: oy ? T.map((x, j) => x.side === s && x.p === oy ? j : -1).filter(j => j >= 0) : [], side: s,
+                                     txt: `P${(s ? r.rotA : r.rotH) || '–'}`};
+  }
+  const ilkA = T.findIndex(x => x.s === 'A');
+  const i = [];
+  T.forEach((x, j) => {
+    if (!sides.includes(x.side)) return;
+    if (b.k === 'DUB' ? !(x.s === 'D' && j && T[j - 1].s === 'B' && T[j - 1].e === '!' && T[j - 1].side !== x.side) : x.s !== b.k) return;
+    if (nt.length && !nt.includes(x.e)) return;
+    if (oy && x.p !== oy) return;
+    if (mv && x.m !== mv) return;
+    if (b.k === 'A') {
+      if (ozv('o_ps') && !(j && T[j - 1].s === 'E' && T[j - 1].side === x.side && T[j - 1].p === ozv('o_ps'))) return;
+      const ilk = j === ilkA && x.side !== r.servis && T.some((y, k) => k < j && y.s === 'R' && y.side === x.side);
+      if (ozv('o_ha') && (ozv('o_ha') === 'ilk') !== ilk) return;
+    }
+    if (kr) {
+      let o = null;
+      if (b.ileri) o = T[j + 1] && T[j + 1].side !== x.side ? T[j + 1] : null;
+      else for (let k = j - 1; k >= 0; k--) if (T[k].side !== x.side) { o = T[k]; break; }
+      if (!o || o.p !== kr) return;
+    }
+    if (!ralliOk(x.side)) return;
+    i.push(j);
+  });
+  if (!i.length) return null;
+  // satırda: hücumda pası atan da ("Özbay → Vargas"), düelloda karşısındaki
+  const ad = j => (b.k === 'A' && j && T[j - 1].s === 'E' && T[j - 1].side === T[j].side && T[j - 1].p ? T[j - 1].p + ' → ' : '') + T[j].p;
+  return {i, side: T[i[0]].side, txt: [...new Set(i.map(ad))].join(', ') + (kr ? ' · ' + t('oz_karsi', kr) : '')};
+}
 // Arama: hazır aramanın düğmeleri; seçili olan sarı
 function chips() {
   $('presets').innerHTML = PRESETS.map(p => `<button class="chip${p.k === PRESET ? ' on' : ''}" data-k="${p.k}" ` +
@@ -726,7 +925,7 @@ function chips() {
   const p = PRESETS.find(x => x.k === PRESET);
   $('pdesc').textContent = p ? (LANG === 'en' ? p.den : p.dtr) : '';
   document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
-    PRESET = PRESET === b.dataset.k ? '' : b.dataset.k; CUR = -1; chips(); render();
+    PRESET = PRESET === b.dataset.k ? '' : b.dataset.k; ozTemizle(); ozDoldur(); CUR = -1; chips(); render();
     if (PRESET) gc('arama/' + PRESET);
   });
 }
@@ -736,13 +935,19 @@ function araYukle() {
   return ARA_YUKLE = fetch('arama.json?v=' + Date.now(), {cache: 'no-store'})
     .then(r => { if (!r.ok) throw new Error('arama.json (' + r.status + ')'); return r.json(); })
     .then(d => {
-      ARA = d.ralliler.map(([mi, set, skor, srv, kaz, sec, end, nx, tt]) => {
+      ARA = d.ralliler.map(([mi, set, skor, srv, kaz, sec, end, nx, tt, rotH, rotA]) => {
         const [mac_id, tarih, ev, dep, video, hafta] = d.maclar[mi];
         const T = tt ? tt.split(' ').map(x => ({side: x[0] === x[0].toUpperCase() ? 0 : 1, s: x[0].toUpperCase(), e: x[1],
-                                                 p: x.length > 2 ? d.oyuncular[parseInt(x.slice(2), 36)] : ''})) : [];
-        return {mac_id, tarih, ev, dep, video, hafta, set, skor, servis: srv, kazanan: kaz ? dep : ev, T, oyuncu: '',
+                                                 p: x.length > 2 ? d.oyuncular[parseInt(x.slice(2), 36)] : '',
+                                                 m: x.length > 2 ? (d.mevki || [])[parseInt(x.slice(2), 36)] || 0 : 0})) : [];
+        T.forEach((x, j) => { if (!x.p) return;
+          const v = PL.get(x.p) || {tk: new Set(), mv: x.m, pas: false};
+          v.tk.add(x.side ? dep : ev); if (x.s === 'E' && T[j + 1] && T[j + 1].s === 'A') v.pas = true; PL.set(x.p, v); });
+        return {mac_id, tarih, ev, dep, video, hafta, set, skor, servis: srv, kazside: kaz, rotH, rotA, kazanan: kaz ? dep : ev, T, oyuncu: '',
                 tur: 'Ralli', saniye: sec, bitis: end, sinir: nx ?? null};
       });
+      ozDoldur();
+      if (OZ_Q) { ozUygula(OZ_Q); OZ_Q = null; }
       if (MODE === 'ara') {
         render();
         if (ARA_AN) { const i = SHOWN.findIndex(r => clipId(r) === fold(ARA_AN)); ARA_AN = null; if (i >= 0) play(i); }
@@ -753,14 +958,14 @@ function araYukle() {
 function renderAra() {
   if (!ARA) { SHOWN = []; $('summary').textContent = ''; $('list').innerHTML = `<div class="msg">${t('loading2')}</div>`;
               syncUrl(); araYukle(); return; }
-  const p = PRESETS.find(x => x.k === PRESET);
+  const oz = PRESET === 'ozel', p = oz ? ozTarif() : PRESETS.find(x => x.k === PRESET);
   if (!p) { SHOWN = []; $('summary').textContent = ''; $('list').innerHTML = `<div class="msg">${t('ara_pick')}</div>`;
             syncUrl(); return; }
   const team = $('team').value, m = $('match').value;
   SHOWN = [];
   ARA.forEach(r => {
     if (!weekOk(r) || (m && r.mac_id !== m) || (team !== ALL && r.ev !== team && r.dep !== team)) return;
-    const h = p.f(r.T);
+    const h = oz ? ozEsle(r, team) : p.f(r.T);
     if (!h) return;
     if (team !== ALL && h.side !== undefined && (h.side ? r.dep : r.ev) !== team) return;
     const who = h.txt || [...new Set(h.i.map(j => r.T[j].p).filter(Boolean))].join(' → ');
@@ -877,7 +1082,7 @@ function finish() {                       // listenin sonu: kararır, ses kısı
   if (FINISHED) return;
   FINISHED = true;
   const p = $('pl').value;
-  const pr = PRESETS.find(x => x.k === PRESET);
+  const pr = PRESET === 'ozel' ? ozTarif() : PRESETS.find(x => x.k === PRESET);
   $('endinfo').textContent = `${MODE === 'uzun' ? t('tab_uzun') + ' · ' + teamName($('team').value)
     : MODE === 'ara' ? (pr ? pname(pr) : t('tab_ara')) + ' · ' + teamName($('team').value) : p || teamName($('team').value)} · ${counts(SHOWN.filter(x => x.saniye !== null))}`;
   $('fade').classList.add('on'); $('endcard').classList.add('on'); $('cap').classList.remove('on');
@@ -971,7 +1176,7 @@ function step(d) {
   if (d > 0 && CUR >= 0) finish();      // sonda: durdur, "Listenin sonu"
 }
 
-$('team').onchange = () => { CUR = -1; matches(); players(); render(); gc('takim/' + teamName($('team').value)); };
+$('team').onchange = () => { CUR = -1; matches(); players(); ozDoldur(); render(); gc('takim/' + teamName($('team').value)); };
 $('week').onchange = () => { CUR = -1; matches(); players(); render(); };
 $('kac').onchange = () => { CUR = -1; render(); };
 function showMode() {
@@ -1001,7 +1206,7 @@ $('sharelist').onclick = () => {
   const wo = [...w.options].find(o => o.value === wn);
   const wt = w.value ? (wo || w.options[w.selectedIndex]).text : '';
   const upto = !w.value && !(MODE !== 'uzun' && m.value) && WEEKS.length, last = upto && SON && SON.n;
-  const pr = PRESETS.find(x => x.k === PRESET);
+  const pr = PRESET === 'ozel' ? ozTarif() : PRESETS.find(x => x.k === PRESET);
   share(shareUrl(), (MODE === 'uzun' ? [t('tab_uzun'), teamName($('team').value), wt || (upto ? t('upto', last, '') : '')]
                      : MODE === 'ara' ? [pr ? pname(pr) : t('tab_ara'), teamName($('team').value), wt,
                                          m.value ? m.options[m.selectedIndex].text : '', upto ? t('upto', last, counts(SHOWN)) : counts(SHOWN)]
@@ -1072,7 +1277,7 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach(el => { if (el.id !== 'sub' || !UPDATED) el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-it]').forEach(el => el.title = t(el.dataset.it));
   $('lang').textContent = t('lang_btn');
-  showOff(); lead(); chips();
+  showOff(); lead(); chips(); ozDoldur();
   if (ROWS.length) {                     // seçimler korunur, metinler yeni dilde
     const m = $('match').value, p = $('pl').value;
     teams(); weeks(); matches(); $('match').value = m; players(); $('pl').value = p; render();
