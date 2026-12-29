@@ -73,7 +73,22 @@
   .tab { background:none; border:0; border-bottom:3px solid transparent; border-radius:0; margin-bottom:-1px;
          padding:9px 14px; font-weight:600; color:var(--mute); white-space:nowrap; }
   .tab.on { color:var(--fg); border-bottom-color:var(--acc); }
-  body[data-mod="uzun"] .only-sayi, body[data-mod="sayi"] .only-uzun { display:none; }
+  body[data-mod="uzun"] .only-sayi, body[data-mod="sayi"] .only-uzun, body[data-mod="ara"] .only-uzun,
+  body[data-mod="ara"] .only-sayi:not(.ara-da), body[data-mod="sayi"] .only-ara, body[data-mod="uzun"] .only-ara { display:none; }
+  /* Arama sekmesi (29.12.2026): hazır aramalar, sonuç ralli listesi */
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 6px; }
+  .chip { border-radius:999px; padding:6px 12px; font-size:13.5px; }
+  .chip.on { background:var(--acc); border-color:var(--acc); color:#000; font-weight:600; }
+  .pdesc { color:var(--mute); font-size:13px; margin:0 0 8px; min-height:1em; }
+  .arow { display:grid; grid-template-columns:62px 62px 1fr minmax(0, 220px) auto; gap:8px; align-items:center;
+          padding:6px 6px; border-radius:6px; font-size:14px; }
+  .arow .who { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arow .kz { color:var(--mute); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arow.nv { opacity:.45; }
+  .arow.click { cursor:pointer; } .arow.click:hover, .arow.on { background:var(--card2); }
+  .arow.on { box-shadow:inset 3px 0 0 var(--acc); }
+  .arow.click:focus-visible { outline:2px solid var(--acc); outline-offset:-2px; }
+  @media (max-width:640px) { .arow { grid-template-columns:44px 52px 1fr auto; } .arow .kz { display:none; } }
   /* en uzun ralliler listesi */
   .urow { display:grid; grid-template-columns:34px 86px 1fr 104px 180px 150px auto; gap:10px; align-items:center;
           padding:8px 6px; border-radius:6px; font-size:14px; }
@@ -221,11 +236,12 @@
   <div class="tabs" role="tablist">
     <button class="tab" data-mod="sayi" data-t="tab_sayi" role="tab">Sayılar ve dig'ler</button>
     <button class="tab" data-mod="uzun" data-t="tab_uzun" role="tab">En uzun ralliler</button>
+    <button class="tab" data-mod="ara" data-t="tab_ara" role="tab">Arama</button>
   </div>
   <div class="filters">
     <div><label for="team" data-t="team">Takım</label><select id="team"></select></div>
     <div class="genis"><label for="week" data-t="week">Hafta</label><select id="week"></select></div>
-    <div class="only-sayi"><label for="match" data-t="match">Maç</label><select id="match"></select></div>
+    <div class="only-sayi ara-da"><label for="match" data-t="match">Maç</label><select id="match"></select></div>
     <div class="only-sayi"><label for="pl" data-t="player">Oyuncu</label><select id="pl"></select></div>
     <div class="only-sayi dar"><label for="evre" data-t="evre">Evre</label>
       <select id="evre"><option value="" data-t="evre_hepsi">Hepsi</option><option value="so" data-t="evre_so">Side-out</option><option value="bp" data-t="evre_bp">Break point</option></select></div>
@@ -239,6 +255,9 @@
     <label><input type="checkbox" value="Ace" checked> <span data-t="tur_ace">Ace</span></label>
     <label data-it="dig_title" title="Mükemmel ve iyi dig'ler; ralli kaybedilmiş olabilir"><input type="checkbox" value="Dig" checked> <span data-t="tur_dig">Dig</span></label>
   </div>
+
+  <div class="presets only-ara" id="presets"></div>
+  <p class="pdesc only-ara" id="pdesc"></p>
 
   <details class="info">
     <summary><span class="l-tr">Video tam servisten başlamıyor mu? Reklam mı çıkıyor? Video açılmıyor mu? iPhone'da tam ekran?</span><span class="l-en">Clip not starting at the serve? Seeing ads? Video not available? Full screen on iPhone?</span></summary>
@@ -330,6 +349,36 @@
 <script>
 let ROWS = [], SHOWN = [], CUR = -1, OFF = 0, UPDATED = null;
 let MODE = 'sayi', RALLIES = [], WEEKS = [], SON = null;   // sekme; en uzun ralliler; haftalar (tarihe göre); son hafta
+let ARA = null, ARA_YUKLE = null, PRESET = '', ARA_AN = null;  // Arama: ralliler (temas temas), seçili hazır arama
+// Arama sekmesinin hazır aramaları (kullanıcı, 29.12.2026). f(T): rallinin temasları T ({side 0 ev / 1 dep, s beceri,
+// e not, p oyuncu}) -> null (uymuyor) ya da {i: aramaya uyan temaslar, side: aramanın takımı (takım seçimi buna göre;
+// yoksa iki takımdan biri), txt: satırda yazacak (yoksa temasların oyuncuları)}. Ralli başına bir satır.
+const bul = (T, s, e) => T.map((x, i) => x.s === s && x.e === e ? i : -1).filter(i => i >= 0);
+const tek = (s, e) => T => { const i = bul(T, s, e); return i.length ? {i, side: T[i[0]].side} : null; };
+const PRESETS = [
+  {k: 'ace', tr: 'Ace', en: 'Aces', dtr: 'Servisle doğrudan sayı.', den: 'Points straight from the serve.', f: tek('S', '#')},
+  {k: 'servis-hatasi', tr: 'Servis hatası', en: 'Service errors', dtr: 'Servis filede ya da dışarıda.', den: 'Serve into the net or out.', f: tek('S', '=')},
+  {k: 'hucum-hatasi', tr: 'Hücum hatası', en: 'Attack errors', dtr: 'Hücum dışarıda ya da filede (bloklananlar hariç).', den: 'Attack out or into the net (blocked attacks not included).', f: tek('A', '=')},
+  {k: 'blok', tr: 'Blok sayısı', en: 'Block points', dtr: 'Blokla doğrudan sayı.', den: 'Points straight from the block.', f: tek('B', '#')},
+  {k: 'blok-out', tr: 'Blok out', en: 'Block outs', dtr: 'Hücum bloğa çarpıp dışarı gitti; sayı hücum edenin. Takım seçimi bloğa çıkan takıma göre.', den: 'The attack went off the block and out; point to the attacking team. Team filter: the blocking team.', f: tek('B', '=')},
+  {k: 'pas-hatasi', tr: 'Pas hatası', en: 'Setting errors', dtr: 'Pasta hata.', den: 'Setting errors.', f: tek('E', '=')},
+  {k: 'dublaj', tr: 'Dublaj', en: 'Block cover', dtr: 'Kendi hücumu rakip bloğuna çarpıp dönen topun kurtarılması.', den: 'Digging your own attack back after it comes off the opponent block.',
+   f: T => { const i = T.map((x, j) => j && x.s === 'D' && T[j - 1].s === 'B' && T[j - 1].e === '!' && T[j - 1].side !== x.side ? j : -1).filter(j => j >= 0);
+             return i.length ? {i, side: T[i[0]].side} : null; }},
+  {k: 'dig-karsiya', tr: 'Dig karşıya', en: 'Dig over the net', dtr: "Dig'den top doğrudan rakip sahaya geçti.", den: 'The dig went straight over to the opponent.', f: tek('D', '/')},
+  {k: 'blok-temasi', tr: '2+ blok temaslı ralli', en: 'Rallies with 2+ block touches', dtr: 'Aynı rallide en az iki blok teması.', den: 'At least two block touches in the rally.',
+   f: T => { const i = T.map((x, j) => x.s === 'B' ? j : -1).filter(j => j >= 0); return i.length >= 2 ? {i, txt: t('n_blok_temas', i.length)} : null; }},
+  {k: 'kotu-karsilamadan-sayi', tr: 'Kötü karşılamadan sayı', en: 'Kill after poor reception', dtr: 'Kötü (−) karşılamadan sonraki ilk hücum sayı.', den: 'Poor (−) reception, then a kill on the first attack.',
+   f: T => { const r = T.findIndex(x => x.s === 'R' && x.e === '-'); if (r < 0) return null;
+             const a = T.findIndex((x, j) => j > r && x.s === 'A');
+             return a >= 0 && T[a].side === T[r].side && T[a].e === '#' ? {i: [r, a], side: T[r].side} : null; }},
+  {k: 'overpass', tr: 'Overpass', en: 'Overpass kills', dtr: 'Karşılama doğrudan karşıya geçti, rakip hemen hücumla sayı aldı.', den: 'The reception went straight over and the opponent killed it at once.',
+   f: T => { const r = T.findIndex((x, j) => x.s === 'R' && x.e === '/' && T[j + 1] && T[j + 1].s === 'A' && T[j + 1].e === '#' && T[j + 1].side !== x.side);
+             return r >= 0 ? {i: [r, r + 1], side: T[r + 1].side} : null; }},
+  {k: 'uzun', tr: '4+ hücumlu ralli', en: 'Rallies with 4+ attacks', dtr: 'En az 4 hücumlu ralliler.', den: 'Rallies with at least 4 attacks.',
+   f: T => { const n = T.filter(x => x.s === 'A').length; return n >= 4 ? {i: [], txt: t('len', n, T.length)} : null; }},
+];
+const pname = p => p[LANG] || p.tr;
 const ALL = '*';                                   // "Bütün takımlar"
 const MAXROW = 1500;                               // daha fazlası yavaşlatıyor: ilk 1500 satır, "seçimi daraltın"
 // iki dil: ?lang= > bu tarayıcıda seçilen > tarayıcının dili (Türkçe değilse İngilizce). Konum (IP) kullanılmaz.
@@ -354,6 +403,8 @@ const I18N = {
        len: (h, m) => `${h} hücum · ${m} temas`, rank: k => `En uzun ${k}. ralli`, rallies: n => `${n} ralli`,
        uzun_sum: n => `En uzun ${n} ralli · hücum sayısına göre, eşitlikte temas`, h_date: 'Tarih', h_match: 'Maç',
        h_set: 'Set · skor', h_len: 'Uzunluk', h_won: 'Kazanan',
+       tab_ara: 'Arama', ara_pick: 'Yukarıdan bir arama seç: ralliler listelenir, satıra tıklayınca video o ralliden başlar.',
+       ara_won: k => `ralliyi ${k} aldı`, n_blok_temas: n => `${n} blok teması`,
        toomany: n => `İlk ${n} satır gösteriliyor; takım, hafta ya da maç seçerek daraltın.`,
        lead: d => `Takım, maç ve oyuncu seç; hücum sayısı, blok sayısı, Ace ve dig'lerin listesi gelir. Satıra tıklayınca ` +
                   `video o ralliden başlar, Önceki / Sonraki ile sayılar arasında geçilir. Son güncelleme ${d}.`},
@@ -378,6 +429,8 @@ const I18N = {
        len: (h, m) => `${h} attacks · ${m} contacts`, rank: k => `Longest rally #${k}`,
        rallies: n => `${n} rall${n === 1 ? 'y' : 'ies'}`, uzun_sum: n => `Longest ${n} rallies · by attacks, then contacts`,
        h_date: 'Date', h_match: 'Match', h_set: 'Set · score', h_len: 'Length', h_won: 'Won by',
+       tab_ara: 'Search', ara_pick: 'Pick a search above: the rallies are listed, click a row and the video starts at that rally.',
+       ara_won: k => `rally won by ${k}`, n_blok_temas: n => `${n} block touches`,
        toomany: n => `Showing the first ${n} rows; pick a team, week or match to narrow down.`,
        lead: d => `Pick a team, match and player to list attack points, block points, aces and digs. Click a row and ` +
                   `the video starts at that rally; use Prev / Next to step through. Last update ${d}.`},
@@ -431,10 +484,14 @@ const KART = 2;
 const latin = v => v.replace(/ı/g, 'i').replace(/İ/g, 'I').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function stateUrl(an, noTeam) {          // noTeam: takım sayfasının adresinde (t/<takım>/) takım zaten var
   const q = new URLSearchParams();
-  if (MODE === 'uzun') q.set('mod', 'uzun');
+  if (MODE !== 'sayi') q.set('mod', MODE);
   if (!noTeam) q.set('takim', $('team').value === ALL ? 'hepsi' : latin($('team').value));
   if ($('week').value) q.set('hafta', $('week').value);
   if (MODE === 'uzun') { if ($('kac').value !== '20') q.set('kac', $('kac').value); }
+  else if (MODE === 'ara') {
+    if ($('match').value) q.set('mac', $('match').value);
+    if (PRESET) q.set('ara', PRESET);
+  }
   else {
     if ($('match').value) q.set('mac', $('match').value);
     if ($('pl').value) q.set('oyuncu', latin($('pl').value));
@@ -469,7 +526,9 @@ function syncUrl() { showLogo(); try { history.replaceState(null, '', stateUrl()
 
 function applyUrl() {
   const q = new URLSearchParams(location.search);
-  MODE = q.get('mod') === 'uzun' ? 'uzun' : 'sayi';
+  MODE = ['uzun', 'ara'].includes(q.get('mod')) ? q.get('mod') : 'sayi';
+  PRESET = PRESETS.some(p => p.k === q.get('ara')) ? q.get('ara') : '';
+  chips();
   showMode();
   if (['hepsi', 'all', '*'].includes(fold(q.get('takim') || ''))) $('team').value = ALL;
   else pick($('team'), q.get('takim'));
@@ -491,7 +550,8 @@ function applyUrl() {
   pick($('pl'), q.get('oyuncu'));
   render();
   const an = q.get('an');
-  if (an) {
+  if (an && MODE === 'ara' && !ARA) ARA_AN = an;        // arama verisi gelince açılır
+  else if (an) {
     const i = SHOWN.findIndex(r => clipId(r) === fold(an));
     if (i >= 0) play(i);
   }
@@ -603,7 +663,7 @@ function players() {
 // "48 sayı · 30 dig" (dig sayı değil, ayrı sayılır)
 // sayı türlerinin hepsi seçili değilse türüyle: "59 Ace", "40 hücum sayısı · 12 blok sayısı"
 function counts(rows) {
-  if (MODE === 'uzun') return t('rallies', rows.length);
+  if (MODE !== 'sayi') return t('rallies', rows.length);
   const on = [...document.querySelectorAll('.types input:checked')].map(x => x.value);
   const pts = ['Hücum', 'Blok', 'Ace'], c = tur => rows.filter(r => r.tur === tur).length;
   const d = c('Dig'), n = rows.length - d;
@@ -620,12 +680,13 @@ function showOff() { $('off').textContent = (OFF > 0 ? '+' : OFF < 0 ? '−' : '
 
 // satırın iki satırlık etiketi (alt yazı, oynatıcı altı, paylaşım)
 function lbl(r) {
+  if (r.ara) return [`${pname(r.ara)} · ${r.who}`, `${t('set', r.set)} ${r.skor}`];
   if (r.tur === 'Ralli') return [`${t('rank', r.sira)} · ${t('len', r.hucum, r.temas)}`, `${t('set', r.set)} ${r.skor}`];
   return [`${r.oyuncu} · ${TL(r.tur)}`, `${t('set', r.set)} ${r.skor}`];
 }
 
 function bindRows() {
-  document.querySelectorAll('.row.click, .urow.click').forEach(el => {
+  document.querySelectorAll('.row.click, .urow.click, .arow.click').forEach(el => {
     el.onclick = () => play(+el.dataset.i);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(+el.dataset.i); } };
   });
@@ -658,8 +719,76 @@ function renderUzun() {
   bindRows();
 }
 
+// Arama: hazır aramanın düğmeleri; seçili olan sarı
+function chips() {
+  $('presets').innerHTML = PRESETS.map(p => `<button class="chip${p.k === PRESET ? ' on' : ''}" data-k="${p.k}" ` +
+    `title="${LANG === 'en' ? p.den : p.dtr}">${pname(p)}</button>`).join('');
+  const p = PRESETS.find(x => x.k === PRESET);
+  $('pdesc').textContent = p ? (LANG === 'en' ? p.den : p.dtr) : '';
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    PRESET = PRESET === b.dataset.k ? '' : b.dataset.k; CUR = -1; chips(); render();
+    if (PRESET) gc('arama/' + PRESET);
+  });
+}
+// arama.json (sayi_videolari.py): ralliler temas temas; sekme ilk açılınca bir kez yüklenir
+function araYukle() {
+  if (ARA_YUKLE) return ARA_YUKLE;
+  return ARA_YUKLE = fetch('arama.json?v=' + Date.now(), {cache: 'no-store'})
+    .then(r => { if (!r.ok) throw new Error('arama.json (' + r.status + ')'); return r.json(); })
+    .then(d => {
+      ARA = d.ralliler.map(([mi, set, skor, srv, kaz, sec, end, nx, tt]) => {
+        const [mac_id, tarih, ev, dep, video, hafta] = d.maclar[mi];
+        const T = tt ? tt.split(' ').map(x => ({side: x[0] === x[0].toUpperCase() ? 0 : 1, s: x[0].toUpperCase(), e: x[1],
+                                                 p: x.length > 2 ? d.oyuncular[parseInt(x.slice(2), 36)] : ''})) : [];
+        return {mac_id, tarih, ev, dep, video, hafta, set, skor, servis: srv, kazanan: kaz ? dep : ev, T, oyuncu: '',
+                tur: 'Ralli', saniye: sec, bitis: end, sinir: nx ?? null};
+      });
+      if (MODE === 'ara') {
+        render();
+        if (ARA_AN) { const i = SHOWN.findIndex(r => clipId(r) === fold(ARA_AN)); ARA_AN = null; if (i >= 0) play(i); }
+      }
+    })
+    .catch(e => { ARA_YUKLE = null; if (MODE === 'ara') $('list').innerHTML = `<div class="msg">${t('fail')}${e.message}</div>`; });
+}
+function renderAra() {
+  if (!ARA) { SHOWN = []; $('summary').textContent = ''; $('list').innerHTML = `<div class="msg">${t('loading2')}</div>`;
+              syncUrl(); araYukle(); return; }
+  const p = PRESETS.find(x => x.k === PRESET);
+  if (!p) { SHOWN = []; $('summary').textContent = ''; $('list').innerHTML = `<div class="msg">${t('ara_pick')}</div>`;
+            syncUrl(); return; }
+  const team = $('team').value, m = $('match').value;
+  SHOWN = [];
+  ARA.forEach(r => {
+    if (!weekOk(r) || (m && r.mac_id !== m) || (team !== ALL && r.ev !== team && r.dep !== team)) return;
+    const h = p.f(r.T);
+    if (!h) return;
+    if (team !== ALL && h.side !== undefined && (h.side ? r.dep : r.ev) !== team) return;
+    const who = h.txt || [...new Set(h.i.map(j => r.T[j].p).filter(Boolean))].join(' → ');
+    SHOWN.push({...r, ara: p, who, takim: h.side === undefined ? '' : h.side ? r.dep : r.ev});
+  });
+  const vid = SHOWN.filter(r => r.saniye !== null).length;
+  $('summary').textContent = `${pname(p)} · ${t('rallies', SHOWN.length)} · ${t('withvideo', vid)}`;
+  if (!SHOWN.length) { $('list').innerHTML = `<div class="msg">${t('empty')}</div>`; syncUrl(); return; }
+  let html = '', last = null;
+  SHOWN.slice(0, MAXROW).forEach((r, i) => {
+    if (r.mac_id !== last) { html += `<div class="match">${TR_DATE(r.tarih)} · ${r.ev} – ${r.dep}</div>`; last = r.mac_id; }
+    const ok = r.saniye !== null;
+    html += `<div class="arow${ok ? ' click' : ' nv'}" data-i="${i}"${ok ? ' tabindex="0" role="button"' : ''}>
+      <span class="muted">${t('set', r.set)}</span><span>${r.skor}</span>
+      <span class="who">${r.who}${r.takim && team === ALL ? ` <span class="muted">· ${r.takim}</span>` : ''}</span>
+      <span class="kz">${t('ara_won', r.kazanan)}</span>
+      ${ok ? '<span></span>' : `<span class="muted">${t('novid')}</span>`}
+    </div>`;
+  });
+  if (SHOWN.length > MAXROW) html += `<div class="msg">${t('toomany', MAXROW)}</div>`;
+  $('list').innerHTML = html;
+  syncUrl();
+  bindRows();
+}
+
 function render() {
   if (MODE === 'uzun') return renderUzun();
+  if (MODE === 'ara') return renderAra();
   const team = $('team').value, m = $('match').value, p = $('pl').value;
   const types = [...document.querySelectorAll('.types input:checked')].map(x => x.value);
   SHOWN = ROWS.filter(r => (team === ALL || r.takim === team) && weekOk(r) && (!m || r.mac_id === m) &&
@@ -748,7 +877,9 @@ function finish() {                       // listenin sonu: kararır, ses kısı
   if (FINISHED) return;
   FINISHED = true;
   const p = $('pl').value;
-  $('endinfo').textContent = `${MODE === 'uzun' ? t('tab_uzun') + ' · ' + teamName($('team').value) : p || teamName($('team').value)} · ${counts(SHOWN.filter(x => x.saniye !== null))}`;
+  const pr = PRESETS.find(x => x.k === PRESET);
+  $('endinfo').textContent = `${MODE === 'uzun' ? t('tab_uzun') + ' · ' + teamName($('team').value)
+    : MODE === 'ara' ? (pr ? pname(pr) : t('tab_ara')) + ' · ' + teamName($('team').value) : p || teamName($('team').value)} · ${counts(SHOWN.filter(x => x.saniye !== null))}`;
   $('fade').classList.add('on'); $('endcard').classList.add('on'); $('cap').classList.remove('on');
   clearTimeout(FADE_T);
   if (VOL === null && YTP && YTP.getVolume) VOL = YTP.getVolume();
@@ -790,7 +921,7 @@ function play(i) {
   go(r);
   $('now').textContent = lbl(r).join(' · ');
   gc('izle/' + (r.oyuncu || 'ralli'));
-  document.querySelectorAll('.row.on, .urow.on').forEach(e => e.classList.remove('on'));
+  document.querySelectorAll('.row.on, .urow.on, .arow.on').forEach(e => e.classList.remove('on'));
   const el = document.querySelector(`#list [data-i="${i}"]`); if (el) el.classList.add('on');
   // ilk açılışta oynatıcıyı ekranın üstüne getir; seçili satır listede görünür kalsın
   const top = $('player').getBoundingClientRect().top;
@@ -869,8 +1000,11 @@ $('sharelist').onclick = () => {
   const p = $('pl').value, m = $('match'), w = $('week'), wn = weekNo();
   const wo = [...w.options].find(o => o.value === wn);
   const wt = w.value ? (wo || w.options[w.selectedIndex]).text : '';
-  const upto = !w.value && !(MODE === 'sayi' && m.value) && WEEKS.length, last = upto && SON && SON.n;
+  const upto = !w.value && !(MODE !== 'uzun' && m.value) && WEEKS.length, last = upto && SON && SON.n;
+  const pr = PRESETS.find(x => x.k === PRESET);
   share(shareUrl(), (MODE === 'uzun' ? [t('tab_uzun'), teamName($('team').value), wt || (upto ? t('upto', last, '') : '')]
+                     : MODE === 'ara' ? [pr ? pname(pr) : t('tab_ara'), teamName($('team').value), wt,
+                                         m.value ? m.options[m.selectedIndex].text : '', upto ? t('upto', last, counts(SHOWN)) : counts(SHOWN)]
                      : [p || teamName($('team').value), wt, m.value ? m.options[m.selectedIndex].text : '',
                         upto ? t('upto', last, counts(SHOWN)) : counts(SHOWN)])
                      .filter(Boolean).join(' · '));
@@ -938,7 +1072,7 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach(el => { if (el.id !== 'sub' || !UPDATED) el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-it]').forEach(el => el.title = t(el.dataset.it));
   $('lang').textContent = t('lang_btn');
-  showOff(); lead();
+  showOff(); lead(); chips();
   if (ROWS.length) {                     // seçimler korunur, metinler yeni dilde
     const m = $('match').value, p = $('pl').value;
     teams(); weeks(); matches(); $('match').value = m; players(); $('pl').value = p; render();
