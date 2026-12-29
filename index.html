@@ -506,7 +506,9 @@ function pick(sel, want) {
   const hit = o.find(x => fold(x.value) === w) || o.find(x => fold(x.value).startsWith(w)) || o.find(x => fold(x.value).includes(w))
            || o.find(x => words(x.value) === words(want))
            || o.find(x => { const a = fold(x.value).split(/\s+/), ww = fold(want).split(/\s+/);    // ad kısalmış (Chloe çıktı)
-                            return a.length >= 2 && a.every(k => ww.includes(k)); });
+                            return a.length >= 2 && a.every(k => ww.includes(k)); })
+           || o.find(x => { const a = fold(x.value).split(/\s+/), ww = fold(want).split(/\s+/);    // kısa ad (Melissa Vargas)
+                            return ww.length >= 2 && ww.every(k => a.includes(k)); });
   if (hit) sel.value = hit.value;
   return !!hit;
 }
@@ -806,7 +808,11 @@ function ozDoldur() {
   opts($('o_ne'), [['', '—'], ...BECERI.map(x => [x.k, x[LANG] || x.tr])], true);
   opts($('o_ha'), [['', t('hepsi')], ['ilk', LANG === 'en' ? 'First attack after reception' : 'Karşılamadan sonra ilk hücum'],
                    ['kontra', LANG === 'en' ? 'Counter-attack' : 'Kontra']], true);
-  opts($('o_ps'), [['', t('hepsi')], ...ad(v => v.pas && ben(v)).map(x => [x, x])], true);
+  // pası atan: önce pasörler, sonra pas atmış öbür oyuncular (libero pası gibi)
+  const psv = $('o_ps').value, og = (l, xs) => xs.length ? `<optgroup label="${l}">${xs.map(x => `<option value="${x}">${x}</option>`).join('')}</optgroup>` : '';
+  $('o_ps').innerHTML = `<option value="">${t('hepsi')}</option>` + og(L2(MEVKI[5]), ad(v => v.pas && ben(v) && v.mv === 5)) +
+    og(LANG === 'en' ? 'Others' : 'Diğer', ad(v => v.pas && ben(v) && v.mv !== 5));
+  if ([...$('o_ps').options].some(o => o.value === psv)) $('o_ps').value = psv;
   opts($('o_oy'), [['', t('hepsi')], ...ad(ben).map(x => [x, x])], true);
   opts($('o_mv'), [['', t('hepsi')], ...[5, 3, 2, 4, 1].map(m => [String(m), L2(MEVKI[m])])], true);
   opts($('o_kr'), [['', t('hepsi')], ...ad(v => team === ALL || [...v.tk].some(x => x !== team)).map(x => [x, x])], true);
@@ -892,7 +898,7 @@ function ozEsle(r, team) {
                                      txt: `P${(s ? r.rotA : r.rotH) || '–'}`};
   }
   const ilkA = T.findIndex(x => x.s === 'A');
-  const i = [];
+  const i = [], karsi = {};
   T.forEach((x, j) => {
     if (!sides.includes(x.side)) return;
     if (b.k === 'DUB' ? !(x.s === 'D' && j && T[j - 1].s === 'B' && T[j - 1].e === '!' && T[j - 1].side !== x.side) : x.s !== b.k) return;
@@ -909,14 +915,18 @@ function ozEsle(r, team) {
       if (b.ileri) o = T[j + 1] && T[j + 1].side !== x.side ? T[j + 1] : null;
       else for (let k = j - 1; k >= 0; k--) if (T[k].side !== x.side) { o = T[k]; break; }
       if (!o || o.p !== kr) return;
+      karsi[j] = o;
     }
     if (!ralliOk(x.side)) return;
     i.push(j);
   });
   if (!i.length) return null;
   // satırda: hücumda pası atan da ("Özbay → Vargas"), düelloda karşısındaki
-  const ad = j => (b.k === 'A' && j && T[j - 1].s === 'E' && T[j - 1].side === T[j].side && T[j - 1].p ? T[j - 1].p + ' → ' : '') + T[j].p;
-  return {i, side: T[i[0]].side, txt: [...new Set(i.map(ad))].join(', ') + (kr ? ' · ' + t('oz_karsi', kr) : '')};
+  // düelloda iki oyuncunun da notu: "Ebrar Karakurt (# sayı) · Zehra Güneş (= blok out)"
+  const nl = (k, e) => { const bb = BECERI.find(y => y.k === k); return bb ? `${e} ${(bb.n[LANG] || bb.n.tr)[e] || ''}`.trim() : e; };
+  const ad = j => kr ? `${T[j].p} (${nl(b.k, T[j].e)}) · ${karsi[j].p} (${nl(karsi[j].s, karsi[j].e)})`
+    : (b.k === 'A' && j && T[j - 1].s === 'E' && T[j - 1].side === T[j].side && T[j - 1].p ? T[j - 1].p + ' → ' : '') + T[j].p;
+  return {i, side: T[i[0]].side, txt: [...new Set(i.map(ad))].join(', ')};
 }
 // Arama: hazır aramanın düğmeleri; seçili olan sarı
 function chips() {
