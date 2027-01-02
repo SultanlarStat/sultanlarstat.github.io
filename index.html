@@ -396,9 +396,9 @@ const PRESETS = [
   {k: 'servis-hatasi', tr: 'Servis hatası', en: 'Service errors', dtr: 'Servis filede ya da dışarıda.', den: 'Serve into the net or out.', f: tek('S', '=')},
   {k: 'hucum-hatasi', tr: 'Hücum hatası', en: 'Attack errors', dtr: 'Hücum dışarıda ya da filede (bloklananlar hariç).', den: 'Attack out or into the net (blocked attacks not included).', f: tek('A', '=')},
   {k: 'blok', tr: 'Blok sayısı', en: 'Block points', dtr: 'Blokla doğrudan sayı.', den: 'Points straight from the block.', f: tek('B', '#')},
-  {k: 'blok-out', tr: 'Blok out', en: 'Block outs', dtr: 'Hücum bloğa çarpıp dışarı gitti; sayı hücum edenin. Takım seçimi bloğa çıkan takıma göre.', den: 'The attack went off the block and out; point to the attacking team. Team filter: the blocking team.', f: tek('B', '=')},
+  {k: 'blok-out', tr: 'Blok out', en: 'Block-outs', dtr: 'Hücum bloğa çarpıp dışarı gitti; sayı hücum edenin. Takım seçimi bloğa çıkan takıma göre.', den: 'The attack went off the block and out; point to the attacking team. Team filter: the blocking team.', f: tek('B', '=')},
   {k: 'pas-hatasi', tr: 'Pas hatası', en: 'Setting errors', dtr: 'Pasta hata.', den: 'Setting errors.', f: tek('E', '=')},
-  {k: 'dublaj', tr: 'Dublaj', en: 'Block cover', dtr: 'Kendi hücumu rakip bloğuna çarpıp dönen topun kurtarılması.', den: 'Digging your own attack back after it comes off the opponent block.',
+  {k: 'dublaj', tr: 'Dublaj', en: 'Block cover', dtr: 'Kendi hücumu rakip bloğuna çarpıp dönen topun kurtarılması.', den: "Covering your own attack after it comes back off the opponent's block.",
    f: T => { const i = T.map((x, j) => j && x.s === 'D' && T[j - 1].s === 'B' && T[j - 1].e === '!' && T[j - 1].side !== x.side ? j : -1).filter(j => j >= 0);
              return i.length ? {i, side: T[i[0]].side} : null; }},
   {k: 'dig-karsiya', tr: 'Dig karşıya', en: 'Dig over the net', dtr: "Dig'den top doğrudan rakip sahaya geçti.", den: 'The dig went straight over to the opponent.', f: tek('D', '/')},
@@ -774,19 +774,19 @@ function renderUzun() {
 const NOT_HARF = {'#': 's', '+': 'p', '!': 'o', '-': 'k', '/': 'g', '=': 'h'};   // linkte
 const HARF_NOT = Object.fromEntries(Object.entries(NOT_HARF).map(([a, b]) => [b, a]));
 const KAL = {tr: {'#': 'mükemmel', '+': 'iyi', '!': 'orta', '-': 'kötü', '/': 'karşıya geçti', '=': 'hata'},
-             en: {'#': 'perfect', '+': 'good', '!': 'fair', '-': 'poor', '/': 'went over', '=': 'error'}};
+             en: {'#': 'perfect', '+': 'good', '!': 'fair', '-': 'poor', '/': 'over the net', '=': 'error'}};
 const BECERI = [
   {k: 'S', tr: 'Servis', en: 'Serve', kr: ['Karşılayan', 'Receiver'], ileri: true,
    n: {tr: {'#': 'Ace', '+': 'rakip kötü karşıladı', '!': 'rakip orta karşıladı', '-': 'rakip pozitif karşıladı', '/': 'karşılama karşıya geçti', '=': 'hata'},
-       en: {'#': 'ace', '+': 'poor reception', '!': 'fair reception', '-': 'positive reception', '/': 'reception went over', '=': 'error'}}},
+       en: {'#': 'ace', '+': 'poor reception', '!': 'fair reception', '-': 'positive reception', '/': 'overpass', '=': 'error'}}},
   {k: 'R', tr: 'Karşılama', en: 'Reception', kr: ['Servis atan', 'Server'], n: KAL},
   {k: 'E', tr: 'Pas', en: 'Set', n: KAL},
   {k: 'A', tr: 'Hücum', en: 'Attack', kr: ['Bloklayan / kurtaran', 'Blocker / digger'], ileri: true,
    n: {tr: {'#': 'sayı', '+': 'rakip zorlandı', '!': 'bloktan döndü', '-': 'rakip oynadı', '/': 'bloklandı', '=': 'hata'},
-       en: {'#': 'kill', '+': 'opponent pressed', '!': 'came back off the block', '-': 'opponent played it', '/': 'blocked', '=': 'error'}}},
+       en: {'#': 'kill', '+': 'opponent in trouble', '!': 'blocked back into play', '-': 'easily defended', '/': 'blocked', '=': 'error'}}},
   {k: 'B', tr: 'Blok', en: 'Block', kr: ['Hücum eden', 'Attacker'],
    n: {tr: {'#': 'blok sayısı', '+': 'soft blok', '-': 'zayıf temas', '!': 'temas, rakip oynadı', '/': 'file', '=': 'blok out'},
-       en: {'#': 'block point', '+': 'soft block', '-': 'weak touch', '!': 'touch, opponent played it', '/': 'net', '=': 'block out'}}},
+       en: {'#': 'block point', '+': 'soft block', '-': 'weak touch', '!': 'touch, opponent played it', '/': 'net touch', '=': 'block-out (tooled)'}}},
   {k: 'D', tr: 'Dig', en: 'Dig', kr: ['Hücum eden', 'Attacker'], n: KAL},
   {k: 'DUB', tr: 'Dublaj', en: 'Block cover', kr: ['Bloklayan', 'Blocker'], n: KAL},
   {k: 'F', tr: 'Freeball', en: 'Freeball', kr: ['Topu gönderen', 'Sent by'], n: KAL},
@@ -807,7 +807,7 @@ function ozDoldur() {
   const ben = v => team === ALL || v.tk.has(team);
   opts($('o_ne'), [['', '—'], ...BECERI.map(x => [x.k, x[LANG] || x.tr])], true);
   opts($('o_ha'), [['', t('hepsi')], ['ilk', LANG === 'en' ? 'First attack after reception' : 'Karşılamadan sonra ilk hücum'],
-                   ['kontra', LANG === 'en' ? 'Counter-attack' : 'Kontra']], true);
+                   ['kontra', LANG === 'en' ? 'Transition attack' : 'Kontra']], true);
   // pası atan: önce pasörler, sonra pas atmış öbür oyuncular (libero pası gibi)
   const psv = $('o_ps').value, og = (l, xs) => xs.length ? `<optgroup label="${l}">${xs.map(x => `<option value="${x}">${x}</option>`).join('')}</optgroup>` : '';
   $('o_ps').innerHTML = `<option value="">${t('hepsi')}</option>` + og(L2(MEVKI[5]), ad(v => v.pas && ben(v) && v.mv === 5)) +
